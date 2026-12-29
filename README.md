@@ -8,6 +8,10 @@ An agent needs only the facts that can change its next action. The system must a
 - **Remember** distinctions that could affect a future action or a required record.
 - **Compute locally** from current evidence when it settles the decision. Reuse a result only while its evidence remains valid.
 
+[Action rule](https://github.com/tantuprotocol/specification/blob/main/finite.md#action-rule) · [Executable example](https://github.com/tantuprotocol/specification/blob/main/execution_checks.py)
+
+Given this view, return the outcome shared by every remaining possibility. If they disagree, obtain an authorized distinction or hold. Keep what can still change a later outcome.
+
 ## Protocol versions
 
 | Version | Specification | Identifier |
@@ -25,7 +29,7 @@ An editor changes a file and restores it. A publisher comparing the endpoints ca
 
 A host can compute the answer directly, verify an earlier result or share one completed read inside the same live batch. A changed grant or uncertain observation stops it. Independent checks still apply.
 
-Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for six synthetic examples. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
+Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for ten synthetic checks. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
 
 ## Migrating an implementation
 
@@ -33,7 +37,7 @@ Use `tantu/YYYY-MM-DD` for every published protocol identifier. Reject unrecogni
 
 ## File updates and approval
 
-An agent prepares a revised page and a new preview. A second agent receives the ticket. Assume the other checks pass.
+An agent prepares a revised page and a new preview. A second agent receives the proposal. Assume the other checks pass.
 
 | Current observation | Local result | Host behavior |
 | --- | --- | --- |
@@ -42,13 +46,13 @@ An agent prepares a revised page and a new preview. A second agent receives the 
 | The same change already committed | `replay/committed` | Check the candidate and disclosure rights before returning a receipt. Never write again. |
 | All checks pass and the reviewed version is current | `ready/current` | Verify separate approval and protect the checks through commit. |
 
-A ticket identifies a proposal. It cannot grant permission. When conditions overlap, apply the [ordered decision table](https://tantuprotocol.org/specification/#section-7) from the first row.
+A proposal identifies an exact change and grants no permission. When conditions overlap, apply the [ordered decision table](https://tantuprotocol.org/specification/#section-7) from the first row.
 
 ## Implement a file update reader
 
-1. Validate the original bytes of the [sample ticket](https://tantuprotocol.org/wire/ticket.json). The [ticket schema](https://tantuprotocol.org/wire/ticket.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
+1. Validate the original bytes of the [sample proposal](https://tantuprotocol.org/wire/proposal.json). The [proposal schema](https://tantuprotocol.org/wire/proposal.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
 2. Decode the [proposed bytes](https://tantuprotocol.org/wire/output-bytes.hex.json) and reproduce the 611-byte binding in section 10.3.
-3. Run all [17 synthetic cases](examples.md). Only the ticket crosses the handoff. Obtain current evidence locally.
+3. Run all [17 synthetic cases](examples.md). Only the proposal crosses the handoff. Obtain current evidence locally.
 4. Describe the version, role, transport and failure cases you tested. A reader result alone says nothing about atomic writes or crash recovery.
 
 ## Participate

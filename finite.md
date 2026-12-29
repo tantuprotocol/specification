@@ -28,7 +28,7 @@ Optimality covers only the declared finite possibilities, fixed menu, static sub
 
 ## Local execution
 
-This optional part of tantu/2026-12-29 applies to pure reads. Participants MUST explicitly agree to use it for the same immutable model and execution rules. A matching calendar date alone is insufficient. Without that agreement the local execution extension is unavailable. A finite read requires no file ticket. This extension adds no fields to the model, ticket or receipt.
+This optional part of tantu/2026-12-29 applies to pure reads. Participants MUST explicitly agree to use it for the same immutable model and execution rules. A matching calendar date alone is insufficient. Without that agreement the local execution extension is unavailable. A pure read requires no file proposal. This extension adds no fields to the model, proposal or receipt.
 
 The host MUST bind the actor, observer, purpose, authorized scope, authority epoch, validity interval, model and selected plan to the requested action and its inputs. It MUST establish coverage, origin, availability and permission for each observation. It MUST check that the operation is a pure read and determine whether independent evaluation is required. An absent, conflicting, expired or ambiguous binding requires HOLD.
 
@@ -63,3 +63,17 @@ Implementation guidance. Let D be the cost of a fresh evaluation, V the cost of 
 Compare each admissible route with the protected reference result on the same inputs. Test a valid hit, a conclusive miss, a changed grant, a replaced snapshot, an independent review, a duplicate read and a repeat in a later batch. Report communication, retention, local work, retries, model use and time separately.
 
 Zero decision bits means no symbol is needed for the agreed observation. A zero communication claim additionally requires that no external lookup, call, synchronization, acknowledgement or other exchange is necessary for that decision. A local read can still consume memory and processing time.
+
+## Action rule
+
+Implementation guidance for a bound pure read. Express an action in one sentence.
+
+Given this view, return the outcome shared by every remaining possibility. If they disagree, obtain an authorized distinction or hold. Keep what can still change a later outcome.
+
+First validate the agreement, scope and evidence. An empty set of possibilities requires HOLD. Compare the complete effect and permitted reply, including the reason. Different observers can receive different permitted replies. Their protected effects must agree with the same reference transition for the same actual state and action. Agreement on visible text alone cannot establish this.
+
+A compiler can group states by the validated view and test each group before execution. A uniform group needs no further fact to determine the outcome. A mixed group needs an eligible plan that distinguishes conflicting outcomes. If no such plan exists, hold. This analysis does not permit omitting a selected symbol, changing the fixed plan from a hidden state, bypassing independent review or releasing a result after invalidation.
+
+For example, let a read report whether a revision matches. Access is known. When access is denied, both revisions yield the same refusal. With access granted, one bit distinguishes match from mismatch. A keeper that must answer after a later grant without reacquiring the revision must preserve that distinction even while access is denied, if authorized. If retention is prohibited and the fact cannot be reacquired, hold when it is needed.
+
+This is a local decision rule. A concurrent write still requires an atomic check at the store. A missing reply still leaves a possible prior effect. Reconcile it before retrying. No vote, new envelope or extra round trip is implied.

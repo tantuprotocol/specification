@@ -6,7 +6,7 @@
 
 ## Abstract
 
-An agent finishes an edit and another agent takes over. The files still match, but an approval may have expired, the evidence for a check may have changed, or the update may already have taken effect. Tantu describes a transport-independent ticket for a bounded file update. The receiver evaluates the ticket against observations it obtains independently. This document defines the input bytes, the binding to the proposed contents, an ordered decision procedure and the conditions for applying a change. A worked example includes the complete ticket and the exact input to its digest. A ticket carries no authority.
+An agent finishes an edit and another agent takes over. The files still match, but an approval may have expired, the evidence for a check may have changed, or the update may already have taken effect. Tantu describes a transport-independent proposal for a bounded file update. The receiver evaluates the proposal against observations it obtains independently. This document defines the input bytes, the binding to the proposed contents, an ordered decision procedure and the conditions for applying a change. A worked example includes the complete proposal and the exact input to its digest. A proposal grants no authority.
 
 ## 1. Scope and roles
 
@@ -20,11 +20,11 @@ The terms "must", "should" and "may" denote a requirement, a recommendation and 
 
 ## 2. What crosses the handoff
 
-The only exchange object is a ticket. The receiver obtains the proposed output bytes separately and verifies their binding to the ticket. It chooses its own authenticated principal, authorized work scope, current state, rule inventory, sources of evidence, and record of prior effects.
+A proposal identifies one exact file update and the conditions it depends on. It is the only object exchanged by this protocol. The receiver obtains the proposed output bytes separately and verifies their binding to the proposal. It chooses its own authenticated principal, authorized work scope, current state, rule inventory, sources of evidence, and record of prior effects.
 
-For local testing an evaluator takes an object containing exactly two members, "ticket" and "now". The first holds the ticket. The second holds the receiver's observations. A receiving endpoint expecting a ticket must reject this outer frame. It must never accept a sender's "now", a model's assertion or a prior dialog as its current observation.
+For local testing an evaluator takes an object containing exactly two members, "proposal" and "now". The first holds the proposal. The second holds the receiver's observations. A receiving endpoint expecting a proposal must reject this outer frame. It must never accept a sender's "now", a model's assertion or a prior dialog as its current observation.
 
-A malformed ticket yields reject/invalid before any state-dependent lookup. For a well-formed ticket the receiver resolves identifiers only in a trusted namespace. If it cannot establish a necessary fact, it represents that uncertainty as specified in Section 6 or withholds the operation when the facts cannot be represented.
+A malformed proposal yields reject/invalid before any state-dependent lookup. For a well-formed proposal the receiver resolves identifiers only in a trusted namespace. If it cannot establish a necessary fact, it represents that uncertainty as specified in Section 6 or withholds the operation when the facts cannot be represented.
 
 ## 3. Encoding and types
 
@@ -64,9 +64,9 @@ A JSON object from distinct alias identifiers to digests. Only where explicitly 
 
 Both ends must use the same alias definitions and evidence encoding. The host must refuse unresolved aliases, distinct asset aliases resolving to the same asset, and any attempt to turn a supplied identifier into an uncontrolled path. A label is scoped to its map. Resolve assets in the same namespace for both input and target checks.
 
-## 4. Ticket
+## 4. Proposal
 
-The ticket is an object with exactly nine members.
+A proposal has exactly nine members.
 
 **spec**  
 The literal string "tantu/2026-12-28".
@@ -101,9 +101,9 @@ Digest file contents as exact octets, with no text normalization. For a decision
 
 The producer and receiver use the same calculation. The receiver must obtain the exact output bytes it intends to apply. A claimed output digest is insufficient.
 
-The host sets now.candidate when constructing the observation. A local evaluator uses the supplied value and does not require staged files. If the staged output aliases differ from the keys of writes, or any output bytes are unavailable, the host has no complete candidate. Set now.candidate to null. Never hash a subset or a superset, even if the resulting digest would match the ticket. Apply Section 7 in order. A local replay result cannot authorize disclosure without the complete matching outputs.
+The host sets now.candidate when constructing the observation. A local evaluator uses the supplied value and does not require staged files. If the staged output aliases differ from the keys of writes, or any output bytes are unavailable, the host has no complete candidate. Set now.candidate to null. Never hash a subset or a superset, even if the resulting digest would match the proposal. Apply Section 7 in order. A local replay result cannot authorize disclosure without the complete matching outputs.
 
-1. Construct a temporary map called outputs by digesting the bytes of each proposed file. The key set must equal that of writes. Missing or additional targets cannot be silently ignored. This map is not a ticket member.
+1. Construct a temporary map called outputs by digesting the bytes of each proposed file. The key set must equal that of writes. Missing or additional targets cannot be silently ignored. This map is not a proposal member.
 2. For each map, pairs(map) is an array of two-element arrays. The first element is a key and the second is its value, including any null. Sort pairs by increasing ASCII key bytes, shorter prefix first. An empty map yields [].
 3. Form the following array, substituting the actual values. Take the revision, version and manifest from base, even if the current head differs.
 
@@ -140,7 +140,7 @@ One of "none", "unknown" or "committed" for the scoped request. A cache miss can
 The prior change digest when effect is "committed". It must be null in both other cases.
 
 **candidate**  
-The receiver's recomputed binding digest for the staged bytes, or null when a candidate is unavailable. Do not copy the ticket's change value into this field as evidence.
+The receiver's recomputed binding digest for the staged bytes, or null when a candidate is unavailable. Do not copy the proposal's change value into this field as evidence.
 
 **assets**  
 Map of 0 to 256 current file digests, allowing null for confirmed absence. Omit aliases whose state is unknown.
@@ -151,7 +151,7 @@ Map of 0 to 256 applicable current decision digests. Omit unavailable or invalid
 **checks**  
 Map of 0 to 256 current passing evidence digests. Omit missing, failed or invalid checks.
 
-Coverage concerns the inventory of facts that the operation needs. Check for additional relevant rules, new dependencies, unpublished changes and incomplete views. Use "unknown" if the inventory cannot be established or the ticket omits any required dependency or applicable restriction. In particular, a new applicable rule absent from the ticket forces "unknown" even if it appears in now.decisions. Checking every alias supplied by the sender cannot establish this property. Do not act contrary to any applicable restriction. An unrelated extra entry alone does not invalidate a ticket.
+Coverage concerns the inventory of facts that the operation needs. Check for additional relevant rules, new dependencies, unpublished changes and incomplete views. Use "unknown" if the inventory cannot be established or the proposal omits any required dependency or applicable restriction. In particular, a new applicable rule absent from the proposal forces "unknown" even if it appears in now.decisions. Checking every alias supplied by the sender cannot establish this property. Do not act contrary to any applicable restriction. An unrelated extra entry alone does not invalidate a proposal.
 
 Distinguish an unknown inventory from a known requirement whose value is missing. For example, an unavailable page of applicable rules prevents establishing coverage. If the inventory is complete but the result of a named check is unavailable, its alias is omitted from now.checks. If both facts hold, the earlier matching row below wins.
 
@@ -183,9 +183,9 @@ Return a JSON object containing exactly two strings named "verdict" and "reason"
 
 Row 1 covers original bytes, all fixed members, cardinality, types, version, duplicate names, disjoint input and target keys and the effect/record relationship. A structure rejected here cannot be rescued by an apparent prior success.
 
-Row 1 applies to both the ticket and the supplied observation. For example, 257 entries in any one of now.assets, now.decisions or now.checks yield reject/invalid even if the operation was previously committed. Return this result for malformed input. Do not turn it into a host exception.
+Row 1 applies to both the proposal and the supplied observation. For example, 257 entries in any one of now.assets, now.decisions or now.checks yield reject/invalid even if the operation was previously committed. Return this result for malformed input. Do not turn it into a host exception.
 
-For row 11 require every key of ticket.writes and ticket.reads in now.assets, every key of ticket.decisions in now.decisions and every key of ticket.checks in now.checks. A present null counts as present. For rows 12 through 15 compare the values at these same keys in the respective maps. A null and a digest differ. Row 16 compares all pin components.
+For row 11 require every key of proposal.writes and proposal.reads in now.assets, every key of proposal.decisions in now.decisions and every key of proposal.checks in now.checks. A present null counts as present. For rows 12 through 15 compare the values at these same keys in the respective maps. A null and a digest differ. Row 16 compares all pin components.
 
 The shorthand ready/current means the following result.
 
@@ -219,7 +219,7 @@ An uninterrupted sequence of notifications does not establish that the latest ch
 
 The pair replay/committed is a local historical observation. The evaluator can reach it before inspecting candidate availability or coverage because no new write is allowed on this path. A matching record never grants permission to apply the proposal again.
 
-Before disclosing either the existence of a match or the receipt, the host must recheck current authorization and permission to see that record. It must validate the submitted ticket, recompute the binding from the complete submitted outputs, and verify that the ticket, candidate and stored change agree for this scoped request. If bytes are unavailable or differ, the record is inconsistent, or permission is absent or unknown, disclose neither the match nor the receipt. Never expose the raw local verdict as a history lookup service.
+Before disclosing either the existence of a match or the receipt, the host must recheck current authorization and permission to see that record. It must validate the submitted proposal, recompute the binding from the complete submitted outputs, and verify that the proposal, candidate and stored change agree for this scoped request. If bytes are unavailable or differ, the record is inconsistent, or permission is absent or unknown, disclose neither the match nor the receipt. Never expose the raw local verdict as a history lookup service.
 
 On a retry, access still concerns the proposed file operation. Permission to view a record alone does not satisfy that check. Maintain both authorizations through release to the specific recipient. Never redirect a delayed reply to a different association. Evaluate a fresh submission under its own association. The operation key remains the same across actors, sessions and restarts.
 
@@ -237,9 +237,9 @@ For recheck/head, keep the candidate available while reviewing dependencies at t
 
 ## 9. Limits of observation
 
-Consider two deployments with identical tickets, matching files and the same observed evidence. In the second, a newly applicable restriction was dropped before the evidence feed reached any observer. An evaluator given identical inputs returns identical results. Agreement among replicas of the feed cannot establish that it contains every applicable rule.
+Consider two deployments with identical proposals, matching files and the same observed evidence. In the second, a newly applicable restriction was dropped before the evidence feed reached any observer. An evaluator given identical inputs returns identical results. Agreement among replicas of the feed cannot establish that it contains every applicable rule.
 
-An independently operated log can establish which events it recorded. It cannot, merely by its own contents, prove that every source submitted every relevant event. Even several services can inherit the same omission. Coverage needs an independent basis for which sources, scopes and rules apply, how updates enter the inventory and which state was observed. Examples include a bounded authoritative inventory and checks that every page belongs to the same generation. These are host controls, not ticket fields.
+An independently operated log can establish which events it recorded. It cannot, merely by its own contents, prove that every source submitted every relevant event. Even several services can inherit the same omission. Coverage needs an independent basis for which sources, scopes and rules apply, how updates enter the inventory and which state was observed. Examples include a bounded authoritative inventory and checks that every page belongs to the same generation. These are host controls, not proposal fields.
 
 When this basis is absent, set coverage to "unknown". If the host can neither confirm nor rule out a prior commit for this scoped request, set effect to "unknown" independently of coverage. A trace of proposed actions cannot establish what a store actually committed. A receipt proves no fact outside the boundary that recorded the effect.
 
@@ -265,9 +265,9 @@ The short evidence records are opaque fixture strings. They exercise encoding al
 "brief=" + H("Test project") + LF + "page=" + H("Version 1") + LF
 ```
 
-### 10.2. Complete ticket
+### 10.2. Complete proposal
 
-The ticket below is sufficient to reproduce the binding using the two output byte strings above. The preview is deliberately listed before the page in writes.
+The proposal below is sufficient to reproduce the binding using the two output byte strings above. The preview is deliberately listed before the page in writes.
 
 ```json
 {
@@ -337,7 +337,7 @@ f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b
 
 ### 10.4. Local test observation
 
-Use the following object as now and the ticket above as ticket in the local frame. The observation assumes an authorized editor, a complete inventory and no earlier effect. The candidate is computed from the two output files.
+Use the following object as now and the proposal above as proposal in the local frame. The observation assumes an authorized editor, a complete inventory and no earlier effect. The candidate is computed from the two output files.
 
 ```json
 {
@@ -372,7 +372,7 @@ Use the following object as now and the ticket above as ticket in the local fram
 }
 ```
 
-The result is ready/current. With only the value of now.decisions.policy replaced by H("rule v2"), the result is hold/decision. If instead a newly applicable restriction is missing from the original ticket, set now.coverage to "unknown" and obtain hold/coverage. Restore the original observation before each comparison.
+The result is ready/current. With only the value of now.decisions.policy replaced by H("rule v2"), the result is hold/decision. If instead a newly applicable restriction is missing from the original proposal, set now.coverage to "unknown" and obtain hold/coverage. Restore the original observation before each comparison.
 
 ## 11. Conformance, comparisons and versioning
 
@@ -382,11 +382,11 @@ An applying receiver additionally demonstrates a changed grant, unavailable evid
 
 Demonstrate current access despite incomplete notifications, valid permission at receipt release, and recovery from lost history without a duplicate effect. Observe outcomes independently. Report whether unrelated operations can still complete.
 
-For comparison, a receiver that rejects everything avoids unintended writes but fails the unchanged positive case. Checking the target alone misses a changed decision. Checking only a project pin cannot reveal an external revocation. Include a baseline with transactional preconditions and an independent policy source. If it meets the same requirements, the comparison establishes no extra safety from the ticket alone. Report unintended writes, unnecessary holds, duplicate effects and unresolved observations separately.
+For comparison, a receiver that rejects everything avoids unintended writes but fails the unchanged positive case. Checking the target alone misses a changed decision. Checking only a project pin cannot reveal an external revocation. Include a baseline with transactional preconditions and an independent policy source. If it meets the same requirements, the comparison establishes no extra safety from the proposal alone. Report unintended writes, unnecessary holds, duplicate effects and unresolved observations separately.
 
 Identify the roles, inputs, boundaries, transport and versions covered by a claim. Local evaluation does not demonstrate transport compatibility. A second language in one repository does not establish independent deployment. An interoperability claim needs actual exchange and observation of outcomes across the implementations it names.
 
-Only the specified version is recognized. Reject any other spec value. Changes to binding, decision order or permissible effects require a distinct version identifier and migration examples. Never silently reinterpret an old ticket or downgrade an unsupported one. Existing transports may carry the ticket if they preserve the validated semantics. A relay that discards duplicate keys or exact numbers before any original-byte validation cannot establish reader conformance.
+Only the specified version is recognized. Reject any other spec value. Changes to binding, decision order or permissible effects require a distinct version identifier and migration examples. Never silently reinterpret an old proposal or downgrade an unsupported one. Existing transports may carry the proposal if they preserve the validated semantics. A relay that discards duplicate keys or exact numbers before any original-byte validation cannot establish reader conformance.
 
 ## 12. Relationship to other work
 
@@ -396,7 +396,7 @@ The agent dialog requirements in [USECASES] address resumption, cross-hop correl
 
 ## 13. Privacy Considerations
 
-Even a content-free alias may link a user across services. A digest of a predictable document or decision can reveal its contents through guessing. Keep credentials, personal history and unnecessary context out of tickets. Prefer short-lived, scoped aliases and protect both the transfer and any stored copies. Expire access separately from retaining the minimum record needed to reconcile retries.
+Even a content-free alias may link a user across services. A digest of a predictable document or decision can reveal its contents through guessing. Keep credentials, personal history and unnecessary context out of proposals. Prefer short-lived, scoped aliases and protect both the transfer and any stored copies. Expire access separately from retaining the minimum record needed to reconcile retries.
 
 A reason such as revoked, decision or committed can reveal the existence of a person, policy or earlier action. Keep detailed outcomes inside the authorized boundary. Limit external responses and diagnostics accordingly.
 

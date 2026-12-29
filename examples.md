@@ -1,10 +1,10 @@
 # Decision examples for Tantu 2026-12-28
 
-Each case starts with the same synthetic ticket and the same observation from section 10. Replace only the named top-level fields of the observation. A replacement object replaces its entire field, including any omitted aliases. Start again from the original observation for every case.
+Each case starts with the same synthetic proposal and the same observation from section 10. Replace only the named top-level fields of the observation. A replacement object replaces its entire field, including any omitted aliases. Start again from the original observation for every case.
 
-Pass the ticket and the modified observation to a local evaluator. Compare the two result strings with the expected object. At a receiving endpoint only the ticket is accepted. A real receiver obtains its own observations.
+Pass the proposal and the modified observation to a local evaluator. Compare the two result strings with the expected object. At a receiving endpoint only the proposal is accepted. A real receiver obtains its own observations.
 
-## Ticket
+## Proposal
 
 ```json
 {

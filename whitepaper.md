@@ -4,6 +4,12 @@ Tantu is a protocol for preserving consistent action across agents with differen
 
 An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-29/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-29/specification/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.
 
+## When one answer hides two futures
+
+A reader asks whether a revision matches. With access denied, both match and mismatch give the same refusal. The reader needs no revision bit and must learn nothing about it. A trusted keeper may still need the bit. If a later grant permits comparison and the earlier revision cannot be obtained again, the two histories now require different answers.
+
+In this four-state example, the current read has three outcomes. Allowing a later grant separates all four states for a keeper with no outside source. The keeper can use two bits for the four classes, or one additional bit if access remains independently available. This counts abstract state only. Retention still requires permission. Skipping a transmission requires an agreed plan that both sides can select from authorized shared facts.
+
 ## Compute where the state lives
 
 A developer edits a page and restores its previous contents. A publisher comparing the two endpoints can omit the page. An auditor still needs both events. In the history studied here, 124 paths changed and 123 differed at the endpoints. The one path that returned to its starting state illustrates why answering a read and retaining a history are different tasks.
