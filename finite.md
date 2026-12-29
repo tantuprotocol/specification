@@ -25,3 +25,41 @@ Use each selected tuple in column order. Encode C and M ranks as unsigned most s
 ## Claims
 
 Optimality covers only the declared finite possibilities, fixed menu, static subsets, tuple codes and cost order. Report protocol setup, framing, mandatory durable history, planning, lookup, local checks, retries and model use separately. Zero C means no additional decision payload under the agreement. Total zero communication additionally requires no external observation, synchronization, invocation, acknowledgement or other exchange for the decision. Zero K means no selected probe. No claim of zero machine work follows.
+
+## Local execution
+
+This optional part of tantu/2026-12-29 applies to pure reads. Participants MUST explicitly agree to use it for the same immutable model and execution rules. A matching calendar date alone is insufficient. Without that agreement the local execution extension is unavailable. A finite read requires no file ticket. This extension adds no fields to the model, ticket or receipt.
+
+The host MUST bind the actor, observer, purpose, authorized scope, authority epoch, validity interval, model and selected plan to the requested action and its inputs. It MUST establish coverage, origin, availability and permission for each observation. It MUST check that the operation is a pure read and determine whether independent evaluation is required. An absent, conflicting, expired or ambiguous binding requires HOLD.
+
+A read returns the protected effect and permitted reply of the selected action, including its reason. Any required refusal is part of that outcome. HOLD means the host cannot establish a safe answer. It MUST NOT infer a negative answer from missing evidence or silence.
+
+## Local evidence
+
+A host MAY evaluate the selected observations at their authorized location. When a request refers to stored state, the host MUST identify the exact immutable observation, its content, the authorized selection and any significant ordering or multiplicity. A reference or digest alone provides no authority. A caller cannot declare that an input has already been checked.
+
+Revalidate the binding before reading, transmitting, retaining and releasing. A change of identity or content inside a pinned read, a revoked grant, an impossible selection or an uncertain check MUST stop that read. A host MAY begin a new read under a new valid agreement. It MUST NOT silently switch evidence within a read.
+
+## Execution choices
+
+Direct evaluation computes the target from the selected plan. It is available only when all required facts and checks are available. A host MAY use a deterministic local operation in place of a model invocation if it establishes the same target and no independent judgment is required.
+
+Verified reuse starts with a previously established result. The host MUST prove that the result is valid for the current binding and all relevant dependencies. It MUST establish equality of the protected effect and permitted reply, including the reason. Equal visible text or a sample of matching executions is insufficient. A conclusive miss permits fresh evaluation under a still valid binding. An inconclusive check requires HOLD.
+
+Batch sharing permits the host to use a completed pure read again without repeating its derivation or equivalence check. The host MUST recognize the same immutable observation and binding within one live batch. It MUST exclude independent evaluations. It MUST preserve each required response, its position and its association with the request. An unfinished, failed or uncertain evaluation cannot supply a result. Discard the sharing relation at the end of the batch.
+
+When independent evaluation is required, the host MUST obtain that evaluation separately or HOLD. Cost cannot make an ineligible route eligible. Before releasing a batch, the host MUST confirm that its evidence and authority still hold. An invalidated read cannot release a stale result.
+
+## Retention and effects
+
+Equality for one read permits no inference about future equivalence. A keeper MAY merge histories only under the future equivalence of the declared model and within the authorized retention boundary. Mandatory audit history, approvals, receipts and recovery obligations remain in force.
+
+To create or replace files, use the separate tantu/2026-12-28 agreement. Preserve its exact bytes, ordered checks, approval, replay and atomic commit requirements. No local result grants a write. No implementation may infer an upgrade or translate an identifier in place.
+
+## Cost and conformance
+
+Implementation guidance. Let D be the cost of a fresh evaluation, V the cost of checking a prior result and h the probability of a conclusive hit. If every miss leads to the same fresh evaluation, checking costs V + (1 - h) D in expectation. Checking is cheaper when V is less than h times D. Measure using a single agreed unit and include evidence access. This estimate cannot change the selected facts or override HOLD.
+
+Compare each admissible route with the protected reference result on the same inputs. Test a valid hit, a conclusive miss, a changed grant, a replaced snapshot, an independent review, a duplicate read and a repeat in a later batch. Report communication, retention, local work, retries, model use and time separately.
+
+Zero decision bits means no symbol is needed for the agreed observation. A zero communication claim additionally requires that no external lookup, call, synchronization, acknowledgement or other exchange is necessary for that decision. A local read can still consume memory and processing time.
