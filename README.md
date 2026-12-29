@@ -1,10 +1,21 @@
 # Tantu
 
-Tantu is a protocol for verifying proposed file updates across agent handoffs. It defines the ticket exchanged between participants, the checks a receiver performs and the conditions a host must enforce before applying an update.
+Tantu defines which facts agents need to exchange at a handoff and what a host must verify before writing files.
 
-**Status** · Editor’s draft 0.1 · Wire identifier `tantu/0.1`
+## Protocol versions
 
-[Read the specification](specification.md) · [Quickstart](https://tantuprotocol.org/quickstart/) · [Try a handoff](https://tantuprotocol.org/examples/) · [Conformance](https://tantuprotocol.org/conformance/)
+| Version | Specification | Identifier |
+| --- | --- | --- |
+| 2026-12-29 (latest) | [Finite decisions](finite.md) | `tantu/2026-12-29` |
+| 2026-12-28 | [File updates](specification.md) | `tantu/2026-12-28` |
+
+Use the exact identifier for the operation. Hosts apply the file update rules when writing files. A finite decision cannot authorize a write.
+
+[Version history](https://tantuprotocol.org/evolution/) · [Version index (JSON)](https://tantuprotocol.org/versions.json) · [White paper](https://tantuprotocol.org/whitepaper/) · [Try a handoff](https://tantuprotocol.org/examples/)
+
+## Migrating an implementation
+
+Use `tantu/YYYY-MM-DD` for every published protocol identifier. Reject unrecognized values. Never relabel a ticket, approval or receipt in place. For a new submission, reconcile any uncertain outcome, issue a new request, recompute the binding from the staged bytes and obtain a fresh approval.
 
 ## The same proposal can have different outcomes
 
@@ -22,7 +33,7 @@ A ticket identifies a proposal. It cannot grant permission. When conditions over
 ## Implement a reader
 
 1. Validate the original bytes of the [sample ticket](https://tantuprotocol.org/wire/ticket.json). The [ticket schema](https://tantuprotocol.org/wire/ticket.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
-2. Decode the [proposed bytes](https://tantuprotocol.org/wire/output-bytes.hex.json) and reproduce the 604-byte binding in section 10.3.
+2. Decode the [proposed bytes](https://tantuprotocol.org/wire/output-bytes.hex.json) and reproduce the 611-byte binding in section 10.3.
 3. Run all [17 synthetic cases](examples.md). Only the ticket crosses the handoff. Obtain current evidence locally.
 4. Describe the version, role, transport and failure cases you tested. A reader result alone says nothing about atomic writes or crash recovery.
 
@@ -30,4 +41,4 @@ A ticket identifies a proposal. It cannot grant permission. When conditions over
 
 [Open a specification issue](https://github.com/tantuprotocol/specification/issues) with the section number, a synthetic input and the two interpretations you want to compare. See [how to contribute](CONTRIBUTING.md) for proposed changes and security boundaries.
 
-This draft has no standards body endorsement. No open-source license has been selected for this repository.
+No open-source license has been selected for this repository.

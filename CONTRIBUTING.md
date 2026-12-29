@@ -4,10 +4,14 @@ Start with a [specification issue](https://github.com/tantuprotocol/specificatio
 
 ## Report an ambiguity
 
-- Identify the draft, section, role and transport.
+- Identify the protocol date, section, role and transport.
 - Give the smallest input for which two interpretations disagree.
 - State the expected local result, permitted file changes and receipt disclosure separately.
 - Include the behavior of each implementation you tested, with its version.
+
+## Versioning
+
+Use a unique ISO calendar date (`YYYY-MM-DD`) for every version. Its sole identifier is `tantu/` followed by that date. Keep operation names in the specification. Do not accept aliases or append profile names. Add the date to the version history and machine-readable index, publish the corresponding text and verify matching schemas, examples, bindings, receipts and checksums. Preserve the original meaning of each recorded operation.
 
 ## Propose a change
 

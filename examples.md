@@ -1,4 +1,4 @@
-# Decision examples for Tantu 0.1
+# Decision examples for Tantu 2026-12-28
 
 Each case starts with the same synthetic ticket and the same observation from section 10. Replace only the named top-level fields of the observation. A replacement object replaces its entire field, including any omitted aliases. Start again from the original observation for every case.
 
@@ -13,7 +13,7 @@ Pass the ticket and the modified observation to a local evaluator. Compare the t
     "revision": 1,
     "version": "build-1"
   },
-  "change": "6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031",
+  "change": "f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b",
   "checks": {
     "editorial": "2b2248df014cad1c68918ab4f4bddd02741c5314d0f7b8113f5788393bcb6b06"
   },
@@ -24,7 +24,7 @@ Pass the ticket and the modified observation to a local evaluator. Compare the t
     "brief": "fecbeddb7197fcbb42af9ec5af087e7c324258017a56a5db47cde9c3a8810030"
   },
   "request": "edit-1",
-  "spec": "tantu/0.1",
+  "spec": "tantu/2026-12-28",
   "work": "docs",
   "writes": {
     "page": "543de70dd7c72c338861ff25d4946a6654963da108d4e2878e47c3a284eb3d9b",
@@ -43,7 +43,7 @@ Pass the ticket and the modified observation to a local evaluator. Compare the t
     "page": "543de70dd7c72c338861ff25d4946a6654963da108d4e2878e47c3a284eb3d9b",
     "preview": null
   },
-  "candidate": "6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031",
+  "candidate": "f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b",
   "checks": {
     "editorial": "2b2248df014cad1c68918ab4f4bddd02741c5314d0f7b8113f5788393bcb6b06"
   },
@@ -95,7 +95,7 @@ The first observation has a contradictory record. Several examples satisfy more 
     "replace": {
       "access": "denied",
       "effect": "committed",
-      "record": "6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031"
+      "record": "f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b"
     },
     "expected": {
       "verdict": "reject",
@@ -134,7 +134,7 @@ The first observation has a contradictory record. Several examples satisfy more 
         "version": "build-2",
         "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
-      "record": "6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031"
+      "record": "f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b"
     },
     "expected": {
       "verdict": "replay",

@@ -1,12 +1,12 @@
-# Tantu 0.1
+# Tantu 2026-12-28
 
 **Verifying a Proposed File Update after a Work Handoff**
 
-Editor’s draft · [Web edition](https://tantuprotocol.org/specification/)
+[Web edition](https://tantuprotocol.org/specification/)
 
 ## Abstract
 
-An agent finishes an edit and another agent takes over. The files still match, but an approval may have expired, the evidence for a check may have changed, or the update may already have taken effect. Tantu 0.1 describes a transport-independent ticket for a bounded file update. The receiver evaluates the ticket against observations it obtains independently. This document defines the input bytes, the binding to the proposed contents, an ordered decision procedure and the conditions for applying a change. A worked example includes the complete ticket and the exact input to its digest. A ticket carries no authority.
+An agent finishes an edit and another agent takes over. The files still match, but an approval may have expired, the evidence for a check may have changed, or the update may already have taken effect. Tantu describes a transport-independent ticket for a bounded file update. The receiver evaluates the ticket against observations it obtains independently. This document defines the input bytes, the binding to the proposed contents, an ordered decision procedure and the conditions for applying a change. A worked example includes the complete ticket and the exact input to its digest. A ticket carries no authority.
 
 ## 1. Scope and roles
 
@@ -69,7 +69,7 @@ Both ends must use the same alias definitions and evidence encoding. The host mu
 The ticket is an object with exactly nine members.
 
 **spec**  
-The literal string "tantu/0.1".
+The literal string "tantu/2026-12-28".
 
 **work**  
 Identifier for the agreed work scope.
@@ -271,7 +271,7 @@ The ticket below is sufficient to reproduce the binding using the two output byt
 
 ```json
 {
- "spec": "tantu/0.1",
+ "spec": "tantu/2026-12-28",
  "work": "docs",
  "request": "edit-1",
  "base": {
@@ -298,16 +298,16 @@ The ticket below is sufficient to reproduce the binding using the two output byt
 "2b2248df014cad1c68918ab4f4bddd02741c5314d0f7b8113f5788393bcb6b06"
  },
  "change":
-"6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031"
+"f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b"
 }
 ```
 
 ### 10.3. Exact binding input
 
-Remove display space, tabs, CR and LF from the following array. None occurs inside a string in this array. This gives exactly 604 octets, without a trailing LF. In particular, page sorts before preview in both target maps.
+Remove display space, tabs, CR and LF from the following array. None occurs inside a string in this array. This gives exactly 611 octets, without a trailing LF. In particular, page sorts before preview in both target maps.
 
 ```json
-["tantu/0.1","docs","edit-1",[1,"build-1",
+["tantu/2026-12-28","docs","edit-1",[1,"build-1",
 "26111c30fef6150b3bcef311109e54f6c3815315f0ef732e6847f985a38b3369"
 ],
 [["brief",
@@ -332,7 +332,7 @@ Remove display space, tabs, CR and LF from the following array. None occurs insi
 The resulting change digest is the following single string shown without quotation marks.
 
 ```text
-6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031
+f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b
 ```
 
 ### 10.4. Local test observation
@@ -353,7 +353,7 @@ Use the following object as now and the ticket above as ticket in the local fram
  "effect": "none",
  "record": null,
  "candidate":
-"6099e420f6f7f9a471f51f73433d0eeeb90eb0fc715b0ddb44ca5d04cc98d031",
+"f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b",
  "assets": {
   "page":
 "543de70dd7c72c338861ff25d4946a6654963da108d4e2878e47c3a284eb3d9b",
@@ -392,7 +392,7 @@ Only the specified version is recognized. Reject any other spec value. Changes t
 
 The agent dialog requirements in [USECASES] address resumption, cross-hop correlation and action-specific approval. [HANDOFF] describes offers, status replies and handling of uncertain outcomes. A valid dialog or signed status can help identify the intended operation. The applying host still needs the current dependencies of the proposed bytes.
 
-[CHECKPOINT] already describes reconciling earlier effects and rechecking approvals. [FENCING] considers invalidation of dependent results at release time. This document specifies one bounded binding and decision procedure for file updates. It does not require a particular checkpoint or dialog protocol. The cited Internet-Drafts remain works in progress.
+[CHECKPOINT] already describes reconciling earlier effects and rechecking approvals. [FENCING] considers invalidation of dependent results at release time. This document specifies one bounded binding and decision procedure for file updates. It does not require a particular checkpoint or dialog protocol.
 
 ## 13. Privacy Considerations
 
@@ -425,19 +425,19 @@ Bray, T., Ed., "The JavaScript Object Notation (JSON) Data Interchange Format", 
 ## 17. Informative References
 
 **[CHECKPOINT]**  
-OpenCheckpoint, "OpenCheckpoint Specification v0.1", Draft accessed 28 December 2026, <https://opencheckpoint.org/specification/>.
+OpenCheckpoint, "OpenCheckpoint Specification v0.1", Accessed 28 December 2026, <https://opencheckpoint.org/specification/>.
 
 **[FENCING]**  
-Das, S. K., "Dependency Invalidation and Generation Fencing for AI-Derived Artifacts", Work in Progress, Internet-Draft, draft-das-ai-artifact-invalidation-fencing-00, 1 December 2026, <https://datatracker.ietf.org/doc/html/draft-das-ai-artifact-invalidation-fencing-00>.
+Das, S. K., "Dependency Invalidation and Generation Fencing for AI-Derived Artifacts", 1 December 2026, [IETF Datatracker](https://datatracker.ietf.org/doc/html/draft-das-ai-artifact-invalidation-fencing-00).
 
 **[HANDOFF]**  
-Srivastava, K., "Signed Handoff Context for Agentic Dialogs", Work in Progress, Internet-Draft, draft-srivastava-agentproto-handoff-context-02, 15 November 2026, <https://datatracker.ietf.org/doc/html/draft-srivastava-agentproto-handoff-context-02>.
+Srivastava, K., "Signed Handoff Context for Agentic Dialogs", 15 November 2026, [IETF Datatracker](https://datatracker.ietf.org/doc/html/draft-srivastava-agentproto-handoff-context-02).
 
 **[RFC9110]**  
 Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Semantics", RFC 9110, DOI 10.17487/RFC9110, June 2022, <https://www.rfc-editor.org/rfc/rfc9110>.
 
 **[USECASES]**  
-Reddy, T., Sarker, Z., and K. Yao, "Agentic AI Use Cases and Requirements", Work in Progress, Internet-Draft, draft-ietf-agentproto-usecases-requirements-01, 9 December 2026, <https://datatracker.ietf.org/doc/html/draft-ietf-agentproto-usecases-requirements-01>.
+Reddy, T., Sarker, Z., and K. Yao, "Agentic AI Use Cases and Requirements", 9 December 2026, [IETF Datatracker](https://datatracker.ietf.org/doc/html/draft-ietf-agentproto-usecases-requirements-01).
 
 ## Author
 
