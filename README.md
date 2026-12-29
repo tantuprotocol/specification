@@ -1,17 +1,25 @@
 # Tantu
 
-Tantu defines which facts agents need to exchange at a handoff and what a host must verify before writing files.
+Tantu defines what an observer needs to decide, which distinctions must survive for later actions and when a host can avoid repeated work.
 
 ## Protocol versions
 
 | Version | Specification | Identifier |
 | --- | --- | --- |
-| 2026-12-29 (latest) | [Finite decisions](finite.md) | `tantu/2026-12-29` |
+| 2026-12-29 (latest) | [Finite decisions and local execution](finite.md) | `tantu/2026-12-29` |
 | 2026-12-28 | [File updates](specification.md) | `tantu/2026-12-28` |
 
 Use the exact identifier for the operation. Hosts apply the file update rules when writing files. A finite decision cannot authorize a write.
 
-[Version history](https://tantuprotocol.org/evolution/) · [Version index (JSON)](https://tantuprotocol.org/versions.json) · [White paper](https://tantuprotocol.org/whitepaper/) · [Try a handoff](https://tantuprotocol.org/examples/)
+[Version history](https://tantuprotocol.org/evolution/) · [Version index (JSON)](https://tantuprotocol.org/versions.json) · [White paper](https://tantuprotocol.org/whitepaper.pdf) · [Try a handoff](https://tantuprotocol.org/examples/)
+
+## Start with a read
+
+An editor changes a file and restores it. A publisher comparing the endpoints can skip that file. An auditor reconstructing the intervening edits still needs the history.
+
+A host can compute the answer directly, verify an earlier result or share one completed read inside the same live batch. A local read needs no ticket. A changed grant or uncertain observation stops it. Independent checks still apply.
+
+Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for six synthetic examples. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
 
 ## Migrating an implementation
 
@@ -30,7 +38,7 @@ An agent prepares a revised page and a new preview. A second agent receives the 
 
 A ticket identifies a proposal. It cannot grant permission. When conditions overlap, apply the [ordered decision table](https://tantuprotocol.org/specification/#section-7) from the first row.
 
-## Implement a reader
+## Implement a file update reader
 
 1. Validate the original bytes of the [sample ticket](https://tantuprotocol.org/wire/ticket.json). The [ticket schema](https://tantuprotocol.org/wire/ticket.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
 2. Decode the [proposed bytes](https://tantuprotocol.org/wire/output-bytes.hex.json) and reproduce the 611-byte binding in section 10.3.
