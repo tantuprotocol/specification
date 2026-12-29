@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-29",
+  "documentation": "https://tantuprotocol.org/docs/2026-12-29/",
+  "files": {
+    "README.md": "07a3d235699d5da7e325202fdd2dec6a8c82e2d869612ec80feaf2a89c650800",
+    "execution_checks.py": "b31689c514ef8eda57ff0e8a8212f425cae5ea96e9c62dbac96e94947d69e9dd",
+    "finite.md": "9dbad7e43bc5022f3286a8572ef853dcd7f7c765a2832d0529aa8fc8f542baa1",
+    "whitepaper.md": "a935e300c166db9df698cfd1bad8e41b5e64e4713cd6776ba924834a0d917e71",
+    "whitepaper.pdf": "96d394258aa27eddfd895cbdfec80725c3e9f1df5de6eccb88592a11ab297ad7"
+  }
+}

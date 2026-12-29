@@ -1,6 +1,12 @@
 # Tantu
 
-Tantu defines what an observer needs to decide, which distinctions must survive for later actions and when a host can avoid repeated work.
+Tantu is a protocol for preserving consistent action across agents with different knowledge.
+
+An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action.
+
+- **Communicate** only what the receiver still needs to distinguish the correct action.
+- **Remember** distinctions that could affect a future action or a required record.
+- **Compute locally** from current evidence when it settles the decision. Reuse a result only while its evidence remains valid.
 
 ## Protocol versions
 
@@ -17,15 +23,15 @@ Use the exact identifier for the operation. Hosts apply the file update rules wh
 
 An editor changes a file and restores it. A publisher comparing the endpoints can skip that file. An auditor reconstructing the intervening edits still needs the history.
 
-A host can compute the answer directly, verify an earlier result or share one completed read inside the same live batch. A local read needs no ticket. A changed grant or uncertain observation stops it. Independent checks still apply.
+A host can compute the answer directly, verify an earlier result or share one completed read inside the same live batch. A changed grant or uncertain observation stops it. Independent checks still apply.
 
 Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for six synthetic examples. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
 
 ## Migrating an implementation
 
-Use `tantu/YYYY-MM-DD` for every published protocol identifier. Reject unrecognized values. Never relabel a ticket, approval or receipt in place. For a new submission, reconcile any uncertain outcome, issue a new request, recompute the binding from the staged bytes and obtain a fresh approval.
+Use `tantu/YYYY-MM-DD` for every published protocol identifier. Reject unrecognized values. Never change the identifier on an existing record. For a new submission, reconcile any uncertain outcome, issue a new request, recompute the binding from the staged bytes and obtain a fresh approval.
 
-## The same proposal can have different outcomes
+## File updates and approval
 
 An agent prepares a revised page and a new preview. A second agent receives the ticket. Assume the other checks pass.
 
