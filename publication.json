@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-29",
-  "documentation": "https://tantuprotocol.org/docs/2026-12-29/",
+  "date": "2026-12-30",
+  "documentation": "https://tantuprotocol.org/docs/2026-12-30/",
   "files": {
-    "README.md": "57df7bd5ee5b5357a93825a5ad05d81be979225451415c386a2ee045aa0445c1",
-    "execution_checks.py": "3fddc263aa12b4cc9eba60c9e398bcf4814fafdf0a017723d2a4a26bea4b4d6c",
+    "README.md": "e00be30d6ee7c3d1cb418d4708ba17e9507049e371342784648a66a7d417f75e",
+    "execution_checks.py": "ffb832a061ca2d92ff381a4ff7dec00500adceec30a6e67141e75b44ac9c144f",
     "specification.md": "dbb4f58b380c12efabff5a7ffb4cfcdcc4f4f55653e2948eb9da971f408b722c",
     "examples.md": "79ec319d92e667b5180254741c482b2fff6df81de2c679da7b4a76de7ecea1f8",
-    "finite.md": "98124e1dcac08aff564595b19d1eee203083382a5351c80aca1cd07c6997c787",
-    "whitepaper.md": "d0ad6ac26dc34843eb7a638c07b654e17f637cdab387b8d532326346c3106c0e",
-    "whitepaper.pdf": "9c0c0f9e4cb185f1abfe90573499f8547ee59707696786a66d4757c0f0529d5d"
+    "finite.md": "53329737fadba08ad167046088c91abae21b974545c59290875b00aaa6db3cca",
+    "whitepaper.md": "f1ef408c3b6abc17f3938470ee9cb699b7c00ed7f6c7fbff6dcdcf837c86fc48",
+    "whitepaper.pdf": "d6b53d88dedb02d3d2baf2c518c14bded562baee995884739a8a95211147b119"
   }
 }

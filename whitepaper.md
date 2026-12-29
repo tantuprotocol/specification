@@ -2,7 +2,17 @@
 
 Tantu is a protocol for preserving consistent action across agents with different knowledge.
 
-An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-29/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-29/specification/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.
+An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-30/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-30/specification/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.
+
+## When correct decisions conflict
+
+Two workers check whether each can retire its copy. Both see two copies. If they act on their old observations, neither copy may survive. A store that tests for another live copy at the moment of removal can preserve the last one. It still needs a reliable definition of a live copy. A historical upload receipt alone cannot prove present availability.
+
+For a whole group, compare every permitted order, including every point where work might stop. Check the effect and reply of each action, the shared constraints at every step, and the future after the same subset completes. Three copies show why checking only pairs can fail. Any two retirements leave a copy. All three together do not.
+
+To find which actions need coordination, start with single actions and test successively larger groups. Record a failing group only if each of its proper subsets passes. When every subset can run first, a larger group containing that failure has the same possible failing prefix. It can be skipped. This procedure assumes a fixed, complete model. A different set of starting states can produce a different list.
+
+The [executable checks](https://github.com/tantuprotocol/specification/blob/main/execution_checks.py) compare a finite search with a counting rule on 28,501 nonempty retirement groups across one to nine workers. They also use two SQLite connections, seven nonempty starting states, three worker pairs and six schedules per pair. Twelve of the 126 schedules lose the last copy with a separate check. An atomic conditional update loses none. These synthetic counts give a counterexample and a bounded test, not a failure rate or a guarantee across independent stores.
 
 ## When one answer hides two futures
 
@@ -77,13 +87,13 @@ states = list(product((0, 1), repeat=2))
 a, b = [list(v) for v in zip(*states)]
 rows = [[[i, 0, x ^ y], [y, 1, 0]]
         for i, (x, y) in enumerate(states)]
-case = dict(profile="tantu/2026-12-29", rows=rows, known=a,
+case = dict(profile="tantu/2026-12-30", rows=rows, known=a,
             allow=[0, 1, 2, 3], goal=0, order="CMK",
             columns=[dict(kind=k, values=b, cost=int(k == "K"))
                      for k in "CMK"])
 
 def choose(model):
-    if model["profile"] != "tantu/2026-12-29":
+    if model["profile"] != "tantu/2026-12-30":
         raise ValueError("Unsupported protocol identifier")
     # Fixed example only. Each column is the same binary fact.
     plans = []
@@ -137,7 +147,7 @@ The minimum established here is relative to a declared finite model, available o
 The following input is the four-state case above. The expected output for the read is a pair of codes in the order effect, reply.
 
 ```json
-{"profile": "tantu/2026-12-29",
+{"profile": "tantu/2026-12-30",
  "rows": [[[0, 0, 0], [0, 1, 0]], [[1, 0, 1], [1, 1, 0]], [[2, 0, 1], [0, 1, 0]], [[3, 0, 0], [1, 1, 0]]],
  "known": [0, 0, 1, 1], "allow": [0, 1, 2, 3], "goal": 0, "order": "CMK",
  "columns": [

@@ -7,16 +7,22 @@ An agent needs only the facts that can change its next action. The system must a
 - **Communicate** only what the receiver still needs to distinguish the correct action.
 - **Remember** distinctions that could affect a future action or a required record.
 - **Compute locally** from current evidence when it settles the decision. Reuse a result only while its evidence remains valid.
+- **Coordinate** when another action can invalidate the promised outcome or a shared constraint.
 
 [Action rule](https://github.com/tantuprotocol/specification/blob/main/finite.md#action-rule) · [Executable example](https://github.com/tantuprotocol/specification/blob/main/execution_checks.py)
 
 Given this view, return the outcome shared by every remaining possibility. If they disagree, obtain an authorized distinction or hold. Keep what can still change a later outcome.
 
+[Concurrent actions](https://github.com/tantuprotocol/specification/blob/main/finite.md#concurrent-actions) · Two workers can each see a spare copy and still remove the last one together. Check the entire group before allowing independent action. If a shared condition can change, protect it at the moment of the effect or hold.
+
+The example discovers the smallest conflicting groups without a list of pairwise conflicts. For three live copies the whole group conflicts. If only two might be live, a pair can already conflict. The search assumes a complete finite model and distinct, once-only actions.
+
 ## Protocol versions
 
 | Version | Specification | Identifier |
 | --- | --- | --- |
-| 2026-12-29 (latest) | [Finite decisions and local execution](finite.md) | `tantu/2026-12-29` |
+| 2026-12-30 (latest) | [Finite decisions and concurrent actions](finite.md) | `tantu/2026-12-30` |
+| 2026-12-29 | [Finite decisions](https://github.com/tantuprotocol/specification/blob/a472b1287ce94f467000b8e6bb3d485ba3c2ed1b/finite.md) | `tantu/2026-12-29` |
 | 2026-12-28 | [File updates](specification.md) | `tantu/2026-12-28` |
 
 Use the exact identifier for the operation. Hosts apply the file update rules when writing files. A finite decision cannot authorize a write.
@@ -29,7 +35,7 @@ An editor changes a file and restores it. A publisher comparing the endpoints ca
 
 A host can compute the answer directly, verify an earlier result or share one completed read inside the same live batch. A changed grant or uncertain observation stops it. Independent checks still apply.
 
-Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for ten synthetic checks. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
+Explicitly agree on the same rules before using this optional path. Read the [local execution rules](finite.md#local-execution) and run `python3 execution_checks.py` for sixteen synthetic checks. They model the host choices, including an invalidated snapshot and two replies that differ only in their reason. The examples assume a trusted host and do not authorize any operation.
 
 ## Migrating an implementation
 
