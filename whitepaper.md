@@ -1,8 +1,10 @@
 # Tantu white paper
 
+Ailin Sun｜Bindu
+
 Tantu is a protocol for preserving consistent action across agents with different knowledge.
 
-An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-30/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-30/specification/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.
+An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-30/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-30/local-execution/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.
 
 ## When correct decisions conflict
 
@@ -12,13 +14,48 @@ For a whole group, compare every permitted order, including every point where wo
 
 To find which actions need coordination, start with single actions and test successively larger groups. Record a failing group only if each of its proper subsets passes. When every subset can run first, a larger group containing that failure has the same possible failing prefix. It can be skipped. This procedure assumes a fixed, complete model. A different set of starting states can produce a different list.
 
-The [executable checks](https://github.com/tantuprotocol/specification/blob/main/execution_checks.py) compare a finite search with a counting rule on 28,501 nonempty retirement groups across one to nine workers. They also use two SQLite connections, seven nonempty starting states, three worker pairs and six schedules per pair. Twelve of the 126 schedules lose the last copy with a separate check. An atomic conditional update loses none. These synthetic counts give a counterexample and a bounded test, not a failure rate or a guarantee across independent stores.
+The [executable checks](https://github.com/tantuprotocol/specification/blob/d350f74bfbd8929d2b49b612130647b440578a47/execution_checks.py) compare a finite search with a counting rule on 28,501 nonempty retirement groups across one to nine workers. They also use two SQLite connections, seven nonempty starting states, three worker pairs and six schedules per pair. Twelve of the 126 schedules lose the last copy with a separate check. An atomic conditional update loses none. These synthetic counts give a counterexample and a bounded test, not a failure rate or a guarantee across independent stores.
 
 ## When one answer hides two futures
 
 A reader asks whether a revision matches. With access denied, both match and mismatch give the same refusal. The reader needs no revision bit and must learn nothing about it. A trusted keeper may still need the bit. If a later grant permits comparison and the earlier revision cannot be obtained again, the two histories now require different answers.
 
 In this four-state example, the current read has three outcomes. Allowing a later grant separates all four states for a keeper with no outside source. The keeper can use two bits for the four classes, or one additional bit if access remains independently available. This counts abstract state only. Retention still requires permission. Skipping a transmission requires an agreed plan that both sides can select from authorized shared facts.
+
+## Why six retry replies need 18 states
+
+Suppose a worker restarts before it knows whether a file update succeeded. A refusal tells it nothing about the prior commit. To find the distinctions a keeper needs, consider this finite model on a disposable copy.
+
+The state records five facts. A commit is present or absent. Access is denied, unknown or granted. The reader may or may not see the reply. The target matches or differs. An unrelated note is on or off. These give 2 × 3 × 2 × 2 × 2 = 48 states. Eight commands set access, visibility or target match to any of their values, or toggle the note. Each returns the same acknowledgement. A ninth command retries the operation. Use the first applicable row.
+
+| Condition | Reply | Change |
+| --- | --- | --- |
+| Access denied | Denied | None |
+| Access unknown | Wait | None |
+| Reply hidden | Hidden | None |
+| Already committed | Recover | None |
+| Target differs | Recheck | None |
+| Otherwise | Install | Record the commit |
+
+Group states by the replies to each command and the previous group of each successor. Starting from one group, successive passes give 6, 14, 18 and 18 groups. The note never affects a reply. Before commit, access, visibility and match distinguish 12 classes. After commit, match no longer matters and 6 remain. With no other source of information, four fixed bits distinguish only 16 classes. Five suffice.
+
+Try this sequence in the model. Retry, grant access, retry, allow disclosure, retry. The three observed replies distinguish all 18 classes. Changing real permissions for a diagnostic would expose information. The model only measures memory and does not grant authority to write.
+
+## What approval and delivery preserve
+
+A receiver approves the bytes in a named slot. If the slot is mutable, a second writer can change the content after approval. Each method installed all 27 clean inputs. The fault test changed one approved byte while preserving the slot name.
+
+| Evidence checked before installation | Wrong installs in 27 substitutions |
+| --- | --- |
+| Slot name alone | 27 |
+| Native transaction with independent binding to approved bytes | 0 |
+| Tantu with the same independent binding | 0 |
+
+On clean inputs the native transaction was faster in all 60 paired blocks. The timing excluded wide-area transport, model work and durable flushing. The safety difference came from checking the approved bytes.
+
+A separate test asked a receiver without the sender’s lookup table to reconstruct 135 proposals. A local key alone resolved none. A Tantu record and a format agreed in advance by the two parties each preserved all 135. A retained encoding must recover every proposal field under the required authority. Identical proposals can have different execution histories. Recovery also needs trustworthy evidence of what already committed.
+
+Two providers returned 16 correct packages on reduced maintenance tasks. The test recorded 368 binary judgments over 46 repeated positions and 64 matching local readbacks across four delivery paths. Replays added no model observations. Overlapping work, reused context and interface delays prevent ranking the providers by elapsed time. Only one provider reported token counts, so combined token savings are unknown.
 
 ## Compute where the state lives
 
@@ -78,7 +115,7 @@ Here the four possibilities need four autonomous states. If the reviewer can rel
 
 ## Run the four-state example
 
-Copy this block into a Python 3 file and run it locally. It builds a valid synthetic input for each priority order. The state order is `00, 01, 10, 11`. Action zero compares the settings, action one resets the request in the model. The example enumerates all observation subsets for the read and checks every possible input. It uses no network or model calls.
+Copy this block into a Python 3 file and run it locally. It builds a valid synthetic input for each priority order. The state order is `00, 01, 10, 11`. Action zero compares the settings, action one resets the request in the model. The example tests all eight subsets for each read, then computes the four future blocks. It uses no network or model calls.
 
 ```python
 from itertools import product
@@ -92,45 +129,78 @@ case = dict(profile="tantu/2026-12-30", rows=rows, known=a,
             columns=[dict(kind=k, values=b, cost=int(k == "K"))
                      for k in "CMK"])
 
+def rank(keys):
+    codes = {}
+    return [codes.setdefault(key, len(codes)) for key in keys]
+
+def targets(model):
+    goal, actions = model["goal"], model["rows"]
+    if goal != "future":
+        return [tuple(row[goal][1:]) for row in actions]
+    blocks = [0] * len(actions)
+    while True:
+        refined = rank(tuple((effect, reply, blocks[nxt])
+                             for nxt, effect, reply in row)
+                       for row in actions)
+        if blocks == refined:
+            return blocks
+        blocks = refined
+
 def choose(model):
-    if model["profile"] != "tantu/2026-12-30":
-        raise ValueError("Unsupported protocol identifier")
-    # Fixed example only. Each column is the same binary fact.
+    # Only the two actions and three binary sources in this example.
+    if (model["profile"] != "tantu/2026-12-30" or model["rows"] != rows
+            or model["goal"] not in (0, 1, "future")
+            or sorted(model["order"]) != sorted("CMK")
+            or model["columns"] not in ([], case["columns"])):
+        raise ValueError("Outside this four-state example")
+    cols, known, allow = model["columns"], model["known"], model["allow"]
+    if len(allow) != 4 or len(known) != 4:
+        raise ValueError("Expected one code per state")
+    target = targets(model)
+    protected = {}
+    for i, group in enumerate(allow):
+        facts = (known[i], target[i]) + tuple(c["values"][i] for c in cols)
+        if protected.setdefault(group, facts) != facts:
+            return "HOLD"
+
     plans = []
-    for mask in range(1 << len(model["columns"])):
+    for mask in range(1 << len(cols)):
+        selected = [c for j, c in enumerate(cols) if mask & (1 << j)]
         table = {}
-        cols = [c for i, c in enumerate(model["columns"])
-                if mask & (1 << i)]
-        for i, row in enumerate(model["rows"]):
-            key = (model["known"][i],) + tuple(c["values"][i] for c in cols)
-            target = tuple(row[0][1:])
-            if table.setdefault(key, target) != target:
+        for i, value in enumerate(known):
+            key = (value,) + tuple(c["values"][i] for c in selected)
+            if table.setdefault(key, target[i]) != target[i]:
                 break
         else:
-            cost = {k: int(any(c["kind"] == k for c in cols))
-                    for k in "CMK"}
-            priority = tuple(cost[k] for k in model["order"])
-            plans.append((priority, mask, table))
-    return min(plans, default=None)
+            # Each source here has width or probe cost one.
+            cost = [int(any(c["kind"] == k for c in selected)) for k in "CMK"]
+            priority = tuple(cost["CMK".index(k)] for k in model["order"])
+            plans.append((priority, mask, cost, table))
+    if not plans:
+        return "HOLD"
+    _, mask, cost, table = min(plans)
+    return mask, cost, table
 
 for order, expected in (("MKC", 1), ("CKM", 2), ("CMK", 4)):
     model = dict(case, order=order)
-    _, mask, table = choose(model)
+    mask, cost, table = choose(model)
     assert mask == expected
     for x, y in states:
         assert table[x, y] == (0, x ^ y)
-    assert (1,) not in table  # Missing a required value means HOLD.
-    print(order, mask, table[1, 0])
+    assert table.get((1,), "HOLD") == "HOLD"  # Missing a required bit.
+    print(order, mask, cost, table[1, 0])
 
-# With no source of b and only a known, no plan can decide.
-assert choose(dict(case, columns=[])) is None
-
-# If the exact comparison is already validated, the empty mask wins.
+_, _, keeper = choose(dict(case, goal="future"))
+assert [keeper[s] for s in states] == [0, 1, 2, 3]
+print("future", [keeper[s] for s in states])
+assert choose(dict(case, allow=[0] * 4)) == "HOLD"
+assert choose(dict(case, columns=[])) == "HOLD"
 known_reply = [x ^ y for x, y in states]
-assert choose(dict(case, known=known_reply))[1] == 0
+assert choose(dict(case, known=known_reply))[0] == 0
+print("protected split and missing source", "HOLD", "HOLD")
 ```
 
-For a second implementation, use each `model` as the input and compare masks, costs and all four outputs. The first occurrences of `b` are zero then one, so the rank codes are the bits themselves. For `a = 1` and `b = 0`, every order should return effect zero and reply one. A required zero bit has a value. An absent bit cannot stand in for it.
+The three printed masks are 1, 2 and 4. Costs always appear in `[C, M, K]` order, even when the priority changes. The keeper prints `[0, 1, 2, 3]`. A forbidden distinction or a missing source gives `HOLD`. The first occurrences of `b` are zero then one, so the rank codes are the bits themselves. For `a = 1` and `b = 0`, every order should return effect zero and reply one. A required zero bit has a value. An absent bit cannot stand in for it.
 
 The code is a small independent check of this fixture. It assumes the agreement and the authorized columns have already been validated. A production receiver must also enforce the profile’s checks for invalid models, expired authority, missing observations and impossible combinations.
 
@@ -170,16 +240,16 @@ A separate read-only replay used 72 frozen historical receipts, comprising 52 fi
 | --- | --- |
 | One fixed bit per receipt | 72 bits |
 | Plan for each validated local view | 55 bits |
-| Earlier specialized algorithm | 55 bits |
+| Direct condition check | 55 bits |
 | All required facts already validated | 0 bits |
 
-The receiver’s own observations settled 17 decisions. Each plan was fixed for its declared view without consulting the hidden sender state. Compared with one bit per receipt, the conditional plan saved 17 of 72 logical bits, or 23.6%. It matched the specialized control. Establishing the view, requesting a bit or framing the exchange may cost more than the omitted bit. These logical totals provide no estimate of model tokens or network latency.
+The receiver’s own observations settled 17 decisions. Each plan was fixed for its declared view without consulting the hidden sender state. Compared with one bit per receipt, the conditional plan saved 17 of 72 logical bits, or 23.6%. The direct check also skipped a bit whenever a local condition failed. Establishing the view, requesting a bit or framing the exchange may cost more than the omitted bit. These logical totals provide no estimate of model tokens or network latency.
 
 ## Live read-only measurements
 
 A later sample covered 270 receipts, including 52 file checks and 218 tests. It may overlap the earlier 72, so the samples are reported separately. The fixed plan needed 270 logical bits. Conditioning on the validated receiver view reduced that to **90 bits**. Local facts settled 180 decisions. With all required facts already validated, the decision payload was zero.
 
-A separate history read covered 348 records. Four were inactive. Each of two passes over the 344 active records compared a same-machine request path with local evaluation. The request path used 344 requests and 23,048 application-frame bytes per pass. The existing local path and the 0.2 path both used zero requests and zero application-frame bytes. Independent review remained necessary for 229 records.
+A separate history read covered 348 records. Four were inactive. Each of two passes over the 344 active records compared a same-machine request path with local evaluation. The request path used 344 requests and 23,048 application-frame bytes per pass. The existing local path and the measured Tantu path both used zero requests and zero application-frame bytes. Independent review remained necessary for 229 records.
 
 | Comparison | Reference median | Tantu median |
 | --- | --- | --- |
