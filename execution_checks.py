@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Executable examples for tantu/2026-12-30. Run with Python 3.9 or later."""
 from dataclasses import dataclass, replace
 from enum import Enum, auto

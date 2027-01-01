@@ -2,6 +2,8 @@
 
 Ailin Sun｜Bindu
 
+Published by SILT LLC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Code and examples](https://github.com/tantuprotocol/specification/blob/main/LICENSE-SCOPE.md) use Apache-2.0.
+
 Tantu is a protocol for preserving consistent action across agents with different knowledge.
 
 An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](https://tantuprotocol.org/versions/2026-12-30/) identify those distinctions. The [local execution rules](https://tantuprotocol.org/docs/2026-12-30/local-execution/#finite-local-execution) govern how a host obtains a result. A [file update](https://tantuprotocol.org/versions/2026-12-28/) still requires separate approval.

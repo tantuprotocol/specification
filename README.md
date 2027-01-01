@@ -65,4 +65,8 @@ A proposal identifies an exact change and grants no permission. When conditions 
 
 [Open a specification issue](https://github.com/tantuprotocol/specification/issues) with the section number, a synthetic input and the two interpretations you want to compare. See [how to contribute](CONTRIBUTING.md) for proposed changes and security boundaries.
 
-No open-source license has been selected for this repository.
+## Licensing and governance
+
+SILT LLC publishes the [specifications, code and tests](https://www.apache.org/licenses/LICENSE-2.0) under Apache-2.0 and the [white paper and guides](https://creativecommons.org/licenses/by/4.0/) under CC BY 4.0.
+
+[License scope](https://github.com/tantuprotocol/specification/blob/main/LICENSE-SCOPE.md) · [Governance](https://github.com/tantuprotocol/specification/blob/main/GOVERNANCE.md) · [Contribute](https://github.com/tantuprotocol/specification/blob/main/CONTRIBUTING.md)

@@ -1,5 +1,7 @@
 # 2026-12-30 · Finite decisions
 
+SILT LLC · [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
 This specification defines decisions between already bound observers. A receiver needs a distinction exactly when two possibilities that it cannot separate require different protected outcomes. A keeper needs the distinction if any permitted future action sequence can reveal it. A probe is dispensable if the remaining observations still separate every required pair.
 
 ## Agreement

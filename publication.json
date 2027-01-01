@@ -1,13 +1,50 @@
 {
   "date": "2026-12-30",
   "documentation": "https://tantuprotocol.org/docs/2026-12-30/",
+  "licensor": "SILT LLC",
+  "licenses": {
+    "Apache-2.0": [
+      "examples.md",
+      "execution_checks.py",
+      "finite.md",
+      "publication.json",
+      "specification.md",
+      "verify_publication.py"
+    ],
+    "CC-BY-4.0": [
+      ".github/PULL_REQUEST_TEMPLATE.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "GOVERNANCE.md",
+      "LICENSE-SCOPE.md",
+      "PATENTS.md",
+      "README.md",
+      "SECURITY.md",
+      "TRADEMARKS.md",
+      "whitepaper.md",
+      "whitepaper.pdf"
+    ]
+  },
+  "scope": "https://github.com/tantuprotocol/specification/blob/main/LICENSE-SCOPE.md",
   "files": {
-    "README.md": "e00be30d6ee7c3d1cb418d4708ba17e9507049e371342784648a66a7d417f75e",
-    "execution_checks.py": "ffb832a061ca2d92ff381a4ff7dec00500adceec30a6e67141e75b44ac9c144f",
+    ".github/PULL_REQUEST_TEMPLATE.md": "450f8c01930083389d3dc80c5e5cff8929cc365d08e9852961db396da4370625",
+    "CODE_OF_CONDUCT.md": "24e9678e57f509ac1949346c0af63189d82ba94815b4f82bae18719bc9450ecf",
+    "CONTRIBUTING.md": "e7b62c94d974f88162a2285d66c1e0cb1477a8807ae3f8d24e9b91c52c717ff1",
+    "GOVERNANCE.md": "81b954b04c5d04df922b410592aa09974eb53f4a1e0233b8e1b6b02084be02f3",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE-DOCS": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "LICENSE-SCOPE.md": "3442e47b1de93cddfd307d8cf91d20efc350d2a0af46587ffcd4550579ccf0d1",
+    "NOTICE": "7348902c7831a36297511caa0750b5f11e7f6ace2ea567b76d39a83c898c52da",
+    "PATENTS.md": "99380c3786dac2f6ed0e0834c24c27db58c91d9fc1a9be9cd32f28f89c0718e9",
+    "SECURITY.md": "955bf4532c42b03779b447923c91623d3a9c349cdf430be3c33919040756f723",
+    "TRADEMARKS.md": "1edd146cbacc75359c074dc6d5fb108d498cf14387488c6d316ba8415433ef40",
+    "verify_publication.py": "52d2181ea15bf16d70474a9061f89639a26ddade55ceb023f429b3713477db96",
+    "README.md": "6b4eabd3de45d5bd5f4473c3cacb407837be1202f18a150df7244d408f5eaf8f",
+    "execution_checks.py": "384ef6f457b15b84381d2ec39ff4002b4ecf644e4774503d373cd855571d4109",
     "specification.md": "dbb4f58b380c12efabff5a7ffb4cfcdcc4f4f55653e2948eb9da971f408b722c",
     "examples.md": "79ec319d92e667b5180254741c482b2fff6df81de2c679da7b4a76de7ecea1f8",
-    "finite.md": "53329737fadba08ad167046088c91abae21b974545c59290875b00aaa6db3cca",
-    "whitepaper.md": "8485047066cfb47eb49374912fa2c7f33dba67ab2b0ce6038326b16c301d76f0",
-    "whitepaper.pdf": "aa67ee79ad6dbf3d43bc6fd3229f8f6bfe6ab9570353b3fed1dfdfd89cfaf3a5"
+    "finite.md": "4e1d3b1cc8518822d1991e7f5ab3ac1c588a1a8b559a0a85d09bb11b47f19cbc",
+    "whitepaper.md": "17b29c19950e746a25d5f396fc6dc77b2c333126b6477958e95e5ba5ff840b09",
+    "whitepaper.pdf": "afeebaf37a1aa5780599499fcfced270fd9035f98a110d1b17dfe80252b9786d"
   }
 }
