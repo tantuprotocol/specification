@@ -36,7 +36,7 @@ A JSON object from distinct alias identifiers to digests. Only where explicitly 
 
 Both ends must use the same alias definitions and evidence encoding. The host must refuse unresolved aliases, distinct asset aliases resolving to the same asset, and any attempt to turn a supplied identifier into an uncontrolled path. A label is scoped to its map. Resolve assets in the same namespace for both input and target checks.
 
-## Binding the proposed contents
+## Content binding
 
 The producer and receiver use the same calculation. The receiver must obtain the exact output bytes it intends to apply. A claimed output digest is insufficient.
 
@@ -56,7 +56,7 @@ Serialize this array as UTF-8 JSON with no whitespace between tokens, no string 
 
 Neither change itself nor the host's approval enters this array. The request identifier does enter it. A second request for the same file bytes therefore has a distinct binding input. The original JSON spelling, property order, and transport delimiter do not enter the binding.
 
-## Check a mismatch
+## Binding mismatches
 
 Compare the [611-byte example](quickstart.md) at three points. First compare the bytes after hex decoding. Then compare the ordered pairs, including the null precondition for `preview`. Finally compare the compact array against the [exact binding input](worked-example.md) before hashing it.
 

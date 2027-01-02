@@ -17,7 +17,7 @@ All twelve examples use the same proposal. Change what the receiver observes and
 | 11 | The target changed | now.assets.doc | 12 | hold/target | The destination contains a different edit. Preserve it while reconciling the changes. |
 | 12 | Permission cannot be verified | now.access | 4 | hold/access | The authority did not answer. Check access again before relying on this operation. |
 
-## What to look for
+## Compare verdicts and reasons
 
 Switch from **Everything still matches** to **Permission withdrawn**. Choose **Permission cannot be verified** next. Changing only `now.access` produces `ready/current`, `reject/revoked` or `hold/access` respectively.
 

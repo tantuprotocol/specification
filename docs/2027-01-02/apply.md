@@ -1,6 +1,6 @@
-# Applying a change
+# Commit and retry rules
 
-## Work in parallel, serialize effects
+## Parallel preparation and serial commits
 
 For operations sharing a work state, only preparation and verification can proceed in parallel. Workers can produce candidate files in isolation and check evidence. Each result remains provisional. The applying host must serialize publication against that state, including conflicting retries. Select one candidate per operation for final evaluation. A worker's earlier success cannot reserve a right to write.
 
@@ -38,6 +38,6 @@ A negative lookup cannot rule out a pending attempt that can still commit outsid
 
 For recheck/head, keep the candidate available while reviewing dependencies at the new head. Even if its bytes are reusable, a proposal against that new pin needs a new request identifier, a recomputed change and an approval for the new operation. Do not transplant approval or silently replace base. A hold requires resolution of the missing or changed facts before reconsideration. A reject prevents application of the rejected attempt.
 
-## Test the failure boundary
+## Commit failure tests
 
 The [host checks](host-tests.md) give interruption points and durable outcomes. Check [the lifetime of an approval](evidence.md) and [receipt retention](receipts.md) against the same operation.

@@ -2,7 +2,7 @@
 
 For the example change, updating two files is **one effect**. The host commits both files, their successor pin and a durable record together. A sequence of independent renames can expose the first file while the second is still pending.
 
-## Reserve one operation
+## Reserve an operation key
 
 Use `(work, request)` as the durable uniqueness key within the authority for that work. Allocate it before dispatch and preserve it across retries, sessions and restarts. Associate each pending attempt with its authenticated route and exact change.
 
@@ -32,7 +32,7 @@ Read back the committed version through an independent reader. A later edit can 
 
 At release, enforce [the disclosure conditions](apply.md) for the intended recipient. Use [the privacy test](security.md) to check what the response reveals.
 
-## Expire data safely
+## Set retention limits
 
 Set retention according to the time that retries, restored backups and outstanding workers can remain active. Expire access independently. Before removing detail, preserve enough durable state to prevent a consumed key from becoming available again. A minimal marker can block a new write without establishing the original result.
 

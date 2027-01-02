@@ -1,6 +1,6 @@
-# File conformance
+# File update conformance
 
-## Conformance, comparisons and versioning
+## Role and version requirements
 
 A producer demonstrates exact outputs for the binding example, including the octet count and digest. A reader demonstrates raw-input validation and both output strings for every decision row. Test pairs of matching conditions to expose precedence errors. Include an escaped duplicate key, a rounded fraction, a final CR, a CR inside the record, an EOF-terminated record and recovery after an overlong record.
 
@@ -18,13 +18,13 @@ Only the specified version is recognized. Reject any other spec value. Changes t
 
 Keep at least one set of inputs out of implementation development. Report disagreements and unresolved cases. For an interoperability test, compare the same operation across independently run deployments.
 
-## Hold the proposal fixed
+## Field sensitivity tests
 
 The test kit generates 18,432 combinations. Half deliberately add an invalid field. The other 9,216 use one proposal and yield 16 distinct verdict and reason pairs. For each of the ten fields in `now`, two cases agree on every other field and require different results.
 
 This test shows that each field can matter. It does not require a fresh lookup of every field for every decision.
 
-## How much of a validated view settles the result?
+## Fields needed for a verdict
 
 Group the 9,216 complete, structurally valid cases by successive fields. Start with work, access, effect, record, candidate and coverage. Then take assets, checks and decisions together to preserve missing-alias priority. Take head last. Stop when every case in the group requires the same verdict and reason.
 
@@ -71,7 +71,7 @@ print("Mismatched rows", failed)
 
 For matching results the output is `Mismatched rows []`. Change one result in a local copy to check that the comparison reports its row. Next, test [reader boundaries](readers.md) and check the durable effects at the host.
 
-## Report a result
+## Report test results
 
 Record which role and wire version were tested. Identify both implementations and the transport for an interoperability claim. Separate local decisions from durable effects.
 

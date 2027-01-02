@@ -16,9 +16,9 @@ The [finite suite](finite-checks.md) compares 6,486 cases. The [evidence index](
 
 The [concurrent actions rule](coordination.md) covers groups of operations that may overlap. It defines when a host can promise the same outcome in any order and what to do if that promise fails. Hosts must agree on this edition explicitly. The finite model, local read rules and file update format are unchanged.
 
-[Action rule](model.md) · [Runnable checks](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/execution_checks.py) · [Previous text](https://github.com/tantuprotocol/specification/blob/a472b1287ce94f467000b8e6bb3d485ba3c2ed1b/finite.md)
+[Action rule](model.md) · [Runnable checks](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/execution_checks.py) · [Previous text](https://github.com/tantuprotocol/specification/blob/a472b1287ce94f467000b8e6bb3d485ba3c2ed1b/finite.md)
 
-- [Specification](resources/finite.md) · [Markdown](resources/finite.md) · [White paper](whitepaper.md) · [Source](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/finite.md)
+- [Specification](resources/finite.md) · [Markdown](resources/finite.md) · [White paper](whitepaper.md) · [Source](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/finite.md)
 - [Document index](README.md) · [Checksums](manifest.json)
 
 ## 2026-12-29
@@ -42,11 +42,11 @@ The local test frame has exactly two keys, `proposal` and `now`. Update test ada
 - [Specification](wire/specification.md) · [Markdown](wire/specification.md) · [Previous publication](https://github.com/tantuprotocol/specification/blob/3a416f42a73182158af28f6dbf9123077d0ef0f4/specification.md)
 - [Schemas and test cases](checks.md) · [Document index](wire/README.md) · [Checksums](wire/SHA256SUMS.txt)
 
-## Upgrading a reader
+## Upgrade a reader
 
 Match the published identifier exactly. Reject unrecognized identifiers before looking up work state. Never translate a stored proposal in place. For example, to resubmit a file update, issue a fresh proposal with a new request identifier, compute its binding from the staged bytes and obtain fresh approval. Keep existing receipts tied to their original requests. Reconcile an uncertain outcome before submitting another write.
 
-## How changes are recorded
+## Change records
 
 Each snapshot identifies the revision, affected sections, compatibility impact and any migration steps. The latest compatible revision replaces the previous publication for the same day. A protocol change on a later day opens a new dated edition. The calendar uses UTC+08:00. An unchanged day creates no edition. Pin the exact revision for an agreement. Earlier commits remain available. A change to the binding, decision order or permitted effects needs a new identifier and migration examples. Website updates do not change the protocol version.
 
@@ -83,6 +83,6 @@ Independent reproduction
 
 For a clarification, show that existing conforming inputs keep their meaning. For a behavior change, supply both a passing example and a counterexample. Have a second implementation reproduce the result from the text and fixtures alone. Report disagreements and material objections alongside the proposed resolution.
 
-[Governance](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/GOVERNANCE.md) · [How to contribute](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/CONTRIBUTING.md) · [License scope](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/LICENSE-SCOPE.md)
+[Governance](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/GOVERNANCE.md) · [How to contribute](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/CONTRIBUTING.md) · [License scope](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/LICENSE-SCOPE.md)
 
 Community review connects each proposed change to reproducible cases. Record the feedback, the resolution and the version that incorporates the change.

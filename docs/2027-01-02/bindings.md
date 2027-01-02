@@ -57,7 +57,7 @@ headers = {"Content-Type": "application/json"}
 
 In this mapping, `POST /review` with a `204` response acknowledges receipt for review. It reports no file effect. A missing reply leads to [reconciliation](recovery.md) using the original scoped request. An [If-Match precondition](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) on one file protects only the selected representation.
 
-## Keep the receiver independent
+## Receiver independence
 
 - Carry only the [proposal](schema.md). Reject a local test frame at the receiving endpoint.
 - Reject malformed carrier data and bound its size before decoding. Base64 preserves bytes. It adds no secrecy or authority. Check duplicate decoded keys and exact numbers on the recovered JSON before ordinary parsing can lose them.

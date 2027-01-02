@@ -2,7 +2,7 @@
 
 A reviewer knows the requested setting `a`. An artifact contains the actual setting `b`. Both are Boolean. Return effect 0 and reply 1 for a mismatch, or reply 0 for a match. This is a pure read under `tantu/2026-12-30`.
 
-## Choose a source
+## Choose an observation source
 
 Column 0 transmits the setting (C), column 1 uses a retained value (M), and column 2 probes the artifact locally (K). The order names the cost to minimize first. With CMK, avoiding a message comes first and avoiding retention comes next. The winning mask is 4 because only column 2 is selected.
 

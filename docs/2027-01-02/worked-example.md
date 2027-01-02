@@ -1,4 +1,4 @@
-# Worked example
+# File binding example
 
 Follow the two output files through the proposal, binding and observation. Run the [Python example](quickstart.md) to compare your result.
 

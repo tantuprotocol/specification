@@ -1,6 +1,6 @@
 # Proposals and observations
 
-## What crosses the handoff
+## Transmitted and local data
 
 A proposal identifies one exact file update and the conditions it depends on. It is the only object exchanged by this protocol. The receiver obtains the proposed output bytes separately and verifies their binding to the proposal. It chooses its own authenticated principal, authorized work scope, current state, rule inventory, sources of evidence, and record of prior effects.
 
@@ -37,7 +37,7 @@ Map of 1 to 64 applicable decisions to the digests of the decision records.
 Map of 1 to 64 successful checks to the digests of their evidence records.
 
 **change**  
-Digest of the binding in [Binding the proposed contents](encoding.md).
+Digest of the binding in [Content binding](encoding.md).
 
 Digest file contents as exact octets, with no text normalization. For a decision, the shared record definition needs to distinguish changes in applicability and effect. A check record must bind the relevant rule, evidence, context and output to the extent required by the application. An installation relying on a changed environment to invalidate a check needs to bind that environment to the evidence or mark the old evidence invalid independently.
 
@@ -81,7 +81,7 @@ Distinguish an unknown inventory from a known requirement whose value is missing
 
 The host determines applicability before constructing now. The evaluator uses the supplied coverage value. It must not infer applicability from an extra key alone.
 
-## Absent, unknown or invalid
+## Absent, unknown and invalid values
 
 Suppose the proposal requires that `preview` be absent. Change only the receiver’s observation in the [worked example](worked-example.md).
 

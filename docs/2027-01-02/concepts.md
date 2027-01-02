@@ -20,13 +20,13 @@ A host can recompute a result, verify a previous one or share a completed pure r
 
 These choices interact. Keeping a verified result can save computation, while checking it may take more communication than recomputing locally. The [observation plan](observations.md) compares the available choices in an agreed priority order.
 
-## Coordination
+## Concurrent actions
 
 Three agents each manage one of three copies. Each sees two other copies and proposes deleting its own. Any pair of deletions leaves a copy. All three together destroy the last one.
 
 Check the whole group, including what can happen after any partial completion. If an allowed order can violate the constraint, the host can serialize the deletions and check again before each effect. The [concurrency rule](coordination.md) also checks the effect and reply promised to each participant.
 
-## Choose the applicable rules
+## Protocol selection
 
 Use `tantu/2026-12-30` for [finite decisions](finite-example.md) under an agreed model. Use `tantu/2026-12-28` for [file updates](introduction.md). A finite read can help decide what to inspect. Only the host can authorize and commit a write.
 

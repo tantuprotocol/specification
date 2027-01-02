@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
-# SPDX-License-Identifier: Apache-2.0
 """Optional Linux audit. Requires bubblewrap, libseccomp.so.2 and /usr/bin/python3."""
 import ctypes as c
 from hashlib import sha256

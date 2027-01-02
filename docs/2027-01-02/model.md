@@ -14,7 +14,7 @@ The local interchange value is a closed record {profile, rows, known, allow, col
 
 At most 12 columns are offered. Each is {kind, values, cost} with one code per state. kind C denotes a one-way sender observation, M a retained observation and K a pure local probe. Cost is zero for C and M and a positive integer code for K. Each column MUST be realizable at its declared location, independently authorized, current and constant within each allow class. The host MUST certify coverage, provenance and availability before planning. No table may use a hidden live state identifier as a receiver input. order is a permutation of CMK expressed as three letters.
 
-## When to act
+## Conditions for action
 
 Implementation guidance for a bound pure read. Express an action in one sentence.
 
@@ -28,6 +28,6 @@ For example, let a read report whether a revision matches. Access is known. When
 
 This is a local decision rule. A concurrent write still requires an atomic check at the store. A missing reply still leaves a possible prior effect. Reconcile it before retrying. No vote, new envelope or extra round trip is implied.
 
-## Identify the agreement
+## Profile identifiers
 
 Set `profile` to `tantu/2026-12-30` for this model. A required refusal is an answer under the agreement. HOLD means the host lacks a safe answer. A file reader uses separate [verdict and reason fields](decisions.md).

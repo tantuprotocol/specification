@@ -35,7 +35,7 @@ Writes 0
 
 This time Agent A stops before a write. An editor changes the brief before Agent B resumes. The staged outputs still match the proposal, but one input no longer matches. Agent B leaves both targets untouched.
 
-## Remove access
+## Revoke access
 
 ```sh
 python3 -ISB \
@@ -51,7 +51,7 @@ Writes 1
 
 Agent A commits and loses its reply. The host withdraws Agent B’s access before recovery. Agent B sees `unavailable`. The local test harness can still count one write. The receiver learns nothing about the existence of a receipt from that response.
 
-## What to inspect
+## Inspect the implementation
 
 Open the script and follow `submit`, `receive` and `run`. It uses the public file reader, a fixed approval and two simulated agent identities. Each run creates a fresh workspace. It checks the stored outputs and receipt before cleaning up.
 
@@ -61,6 +61,6 @@ To verify your copy, compare its SHA-256 with the example digest in the [documen
 
 The [offline edition](README.md) includes this guide and the runnable example. Check the [manifest](manifest.json) and run `python3 -ISB verify.py` in the extracted folder.
 
-## Build your own
+## Implement a reader
 
 Inspect the [exact bytes](quickstart.md) behind the update. Then implement a [reader](readers.md) and run the [file tests](checks.md). To see how little information an agent needs for a decision, continue to the [four-state example](finite-example.md).

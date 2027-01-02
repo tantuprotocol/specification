@@ -14,6 +14,6 @@ If the claim fails, the host MUST NOT rely on an independent decision for the af
 
 For example, three workers each hold a copy. Any two may retire their copies while one remains. Allowing all three to proceed on those observations can remove the last copy. A store can instead test for a remaining copy and perform each retirement in one indivisible operation. A rejected retirement has a different outcome, so this fallback does not establish order independence. Report coordination and retries separately from the existing communication, memory and probe costs.
 
-## Verify a group
+## Group verification
 
 Run the [execution checks](finite-checks.md) and record the first failing subset. A store that serializes the operations may prevent loss even though their outcomes depend on order.

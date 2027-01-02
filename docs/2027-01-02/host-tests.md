@@ -1,8 +1,8 @@
-# Host checks
+# Host conformance tests
 
 What would an independent reader see if the host stopped halfway through a two-file update? Count complete committed operations and inspect both targets, the pin and the receipt. Counting success replies can miss a commit or count it twice.
 
-## Reproduce the checks
+## Set up the host tests
 
 Use the [example proposal](worked-example.md) in a disposable transactional store. Keep authorization, evidence, versioned file bytes, the head and the receipt inside the protected boundary. Read the results from a separate connection after each interruption.
 
@@ -26,7 +26,7 @@ Revoking and restoring the grant invalidated the old approval. The receiver coul
 
 Compare hidden history with absent history under each of five conditions. Omit a staged file, remove its final LF, add an extra file, withhold permission to view the record or make that permission unknown. The response bytes matched in all five pairs. Test response timing separately.
 
-## Compare against a control
+## Run a control comparison
 
 Repeat the same operation directly with the same transaction, access checks, approval and policy protection. For unchanged state, revoked access, an access outage and changed policy, both paths committed **1, 0, 0 and 0** times respectively.
 

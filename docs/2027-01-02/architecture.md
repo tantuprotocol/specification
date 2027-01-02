@@ -1,6 +1,6 @@
 # Architecture
 
-A handoff joins an agent’s proposed action to facts controlled by the system that can carry it out. The following roles describe responsibilities. A single application can perform more than one role.
+A handoff joins an agent’s proposed action to facts controlled by the system that can carry it out. A single application can perform more than one role.
 
 ```mermaid
 flowchart TD
@@ -11,7 +11,7 @@ flowchart TD
   H -->|Authorized result| B
 ```
 
-## Who knows what?
+## Roles and responsibilities
 
 **Agent A** is the producer. It prepares a new page and its preview. It names the work and the request, records the version it read and binds the proposed change to the exact output bytes and dependencies. The bytes can travel separately.
 
@@ -19,20 +19,20 @@ flowchart TD
 
 **The host** controls the operation. It authenticates the actor, checks authority and approval, and protects the write. It commits the files, the new version and the receipt together. It can also refuse an operation that passed the receiver’s checks.
 
-## Where the evidence lives
+## State and evidence
 
 The store holds versioned state and a durable record indexed by the work and request. A policy service may hold the editor’s current grant. A review system may hold evidence about the exact draft. A digest lets the receiver compare bytes. The host still has to establish where the evidence came from and whether it applies now.
 
 The [proposal](schema.md) crosses the handoff. The receiving side builds its own observation from these sources. A local evaluation produces a verdict and a reason. The host separately decides what result it may disclose to this recipient.
 
-## From request to receipt
+## Operation lifecycle
 
 1. Agent A stages the page and preview under request `edit-1`.
 2. The receiver reconstructs the change from both files. It checks the current brief, review evidence, destination and prior effect.
 3. If the verdict is `ready/current`, the host repeats the checks inside the boundary that protects the write. It needs current permission and independent approval for the exact operation.
 4. The host commits once, reads back the result and returns the permitted receipt. A dropped connection can interrupt this last step after the files are durable.
 
-## What survives a restart?
+## Recovery after restart
 
 Agent B uses the same work and request to resolve the outcome. If the receipt matches, the host checks the submitted bytes and both current permissions before releasing the historical result. A receipt for version 2 can still be valid after another editor has published version 3.
 

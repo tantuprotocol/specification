@@ -2,13 +2,13 @@
 
 Ailin Sun
 
-Published by SILT LLC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Code and examples](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r1/LICENSE-SCOPE.md) use Apache-2.0.
+Published by SILT LLC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Code and examples](https://github.com/tantuprotocol/specification/blob/docs-2027-01-02-r2/LICENSE-SCOPE.md) use Apache-2.0.
 
 Tantu is a protocol for preserving consistent action across agents with different knowledge.
 
 An agent needs only the facts that can change its next action. The system must also preserve distinctions that could change a later action. The [finite decision rules](resources/finite.md) identify those distinctions. The [local execution rules](local-execution.md) govern how a host obtains a result. A [file update](wire/specification.md) still requires separate approval.
 
-## When correct decisions conflict
+## Conflicts between concurrent actions
 
 Two workers check whether each can retire its copy. Both see two copies. If they act on their old observations, neither copy may survive. A store that tests for another live copy at the moment of removal can preserve the last one. It still needs a reliable definition of a live copy. A historical upload receipt alone cannot prove present availability.
 
@@ -18,13 +18,13 @@ To find which actions need coordination, start with single actions and test succ
 
 The [executable checks](https://github.com/tantuprotocol/specification/blob/d350f74bfbd8929d2b49b612130647b440578a47/execution_checks.py) compare a finite search with a counting rule on 28,501 nonempty retirement groups across one to nine workers. They also use two SQLite connections, seven nonempty starting states, three worker pairs and six schedules per pair. Twelve of the 126 schedules lose the last copy with a separate check. An atomic conditional update loses none. These synthetic counts give a counterexample and a bounded test, not a failure rate or a guarantee across independent stores.
 
-## When one answer hides two futures
+## Equal results, different futures
 
 A reader asks whether a revision matches. With access denied, both match and mismatch give the same refusal. The reader needs no revision bit and must learn nothing about it. A trusted keeper may still need the bit. If a later grant permits comparison and the earlier revision cannot be obtained again, the two histories now require different answers.
 
 In this four-state example, the current read has three outcomes. Allowing a later grant separates all four states for a keeper with no outside source. The keeper can use two bits for the four classes, or one additional bit if access remains independently available. This counts abstract state only. Retention still requires permission. Skipping a transmission requires an agreed plan that both sides can select from authorized shared facts.
 
-## Why six retry replies need 18 states
+## Six retry replies and 18 states
 
 Suppose a worker restarts before it knows whether a file update succeeded. A refusal tells it nothing about the prior commit. To find the distinctions a keeper needs, consider this finite model on a disposable copy.
 
@@ -43,7 +43,7 @@ Group states by the replies to each command and the previous group of each succe
 
 Try this sequence in the model. Retry, grant access, retry, allow disclosure, retry. The three observed replies distinguish all 18 classes. Changing real permissions for a diagnostic would expose information. The model only measures memory and does not grant authority to write.
 
-## What approval and delivery preserve
+## Approval and delivery guarantees
 
 A receiver approves the bytes in a named slot. If the slot is mutable, a second writer can change the content after approval. Each method installed all 27 clean inputs. The fault test changed one approved byte while preserving the slot name.
 
@@ -59,13 +59,13 @@ A separate test asked a receiver without the sender’s lookup table to reconstr
 
 Two providers returned 16 correct packages on reduced maintenance tasks. The test recorded 368 binary judgments over 46 repeated positions and 64 matching local readbacks across four delivery paths. Replays added no model observations. Overlapping work, reused context and interface delays prevent ranking the providers by elapsed time. Only one provider reported token counts, so combined token savings are unknown.
 
-## Compute where the state lives
+## Computation at the data source
 
 A developer edits a page and restores its previous contents. A publisher comparing the two endpoints can omit the page. An auditor still needs both events. In the history studied here, 124 paths changed and 123 differed at the endpoints. The one path that returned to its starting state illustrates why answering a read and retaining a history are different tasks.
 
 A host can evaluate a pure read directly or verify that an earlier result still applies. Within one live batch it can also share a completed read for the same immutable observation, with the same scope, purpose and authority. A changed grant, uncertain dependency or replaced snapshot stops the read. An independent review cannot be satisfied by repeating the previous answer.
 
-## What local verification saved
+## Local verification savings
 
 The study used 137 real file changes across 24 revisions. Three tasks computed net changes, accounted for deduplicated objects and located paths touched in later revisions. Each task required two cooperating modules. Two independent GPT-6.3 Astra XHigh sessions per task received the requirements without the records, expected answers or other implementations.
 
@@ -83,11 +83,11 @@ The totals include task text, submitted code, ledger message bodies, reuse recei
 
 Summed task time fell from 154.13 to 77.40 seconds. The comparison combines measured scheduling and verification with observed waits for the independent model runs, sharing the first round across paths. This sum is different from elapsed time for a parallel batch. Four alternating transport comparisons showed no consistent speedup in verification alone.
 
-## Where zero stops
+## Traffic with no new snapshot bytes
 
 In a separate host trial, three scheduled batches each processed fourteen reads. Twelve returned the verified result, including six shared evaluations, and two required rechecking. The repeated indexed batch wrote zero new snapshot bytes. It still exchanged a 628-byte request and a 2,531-byte receipt and took 13.051 seconds including the scheduler wait. The original path took 12.791 seconds. Skipping a copy, a computation and an exchange are distinct claims.
 
-## One decision, three ways to obtain a fact
+## Three sources for one decision
 
 A build requests a particular feature setting. A reviewer knows the requested value `a` and needs to flag a mismatch with the artifact’s setting `b`. Both values are Boolean. For either value of `a`, two artifacts remain possible. Exactly one requires a warning.
 
@@ -101,13 +101,13 @@ The reviewer could receive `b` from the producer, use a previously retained obse
 
 The entries are calculated for this example. They exclude the cost of establishing the agreement and obtaining or refreshing the retained value. Each order minimizes its first letter first. None of the three plans is cheaper in every dimension. If the validated view already determines the outcome in every possible case, all three incremental costs can be zero.
 
-## What makes a decision sufficient
+## Sufficient information for a decision
 
 List the possibilities consistent with the receiver’s knowledge. Give each one its required effect and permitted reply, including the reason. Any pair with different outcomes needs at least one distinguishing observation. Otherwise a receiver would see the same input twice and have to produce different answers. Conversely, when each observation tuple maps to exactly one outcome, a lookup suffices. No additional model judgment is needed for that particular mapping.
 
 The profile checks each static subset of the authorized observations against this condition. Jointly ranking the selected values counts repeated information once within each channel. Disclosing a raw build log might also settle the question, but it could reveal differences the reviewer may never see. The profile excludes observations that split a protected class.
 
-## What must survive the next action
+## State retention across actions
 
 Suppose the reviewer can also reset the requested setting to zero before comparing again. The states `(0,0)` and `(1,1)` both match today. Resetting the request and comparing again separates them. A saved “match” alone loses that distinction.
 
@@ -206,7 +206,7 @@ The three printed masks are 1, 2 and 4. Costs always appear in `[C, M, K]` order
 
 The code is a small independent check of this fixture. It assumes the agreement and the authorized columns have already been validated. A production receiver must also enforce the profile’s checks for invalid models, expired authority, missing observations and impossible combinations.
 
-## Where savings can disappear
+## Costs beyond the payload
 
 A zero-width payload saves a message only if the transport can omit it. A remote probe, an acknowledgement or a permission refresh still counts as communication. Reusing a local judgment saves a model call only if the job permits that judgment to be reused. Independent review and live authorization remain separate obligations.
 

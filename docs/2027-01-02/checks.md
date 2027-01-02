@@ -14,7 +14,7 @@ The kit reproduces the 611-byte binding for `tantu/2026-12-28` and compares all 
 - Programs · [check.py](wire/check.py), [carriers.py](wire/carriers.py)
 - Reference · [Specification](wire/specification.md), [test guide](wire/README.md), [checksums](wire/SHA256SUMS.txt)
 
-## Run locally
+## Run the tests locally
 
 For fixture checks alone, open the wire folder in the kit or save the eight JSON files and two Python programs above together. Review the programs and run the following command there with Python 3.9 or later. The programs use the standard library and synthetic data.
 
@@ -24,7 +24,7 @@ python3 check.py
 
 The default run reproduces the 611-byte binding input, checks the example receipt, detects two altered proposals and prepares 18,460 test records. It exercises the fixtures alone. To test your reader, connect it explicitly.
 
-## Compare a reader
+## Compare reader outputs
 
 Replace `your_reader.py` with a trusted local program. The command after `--` runs with your account's privileges.
 
@@ -47,7 +47,7 @@ Run your reader on `frames.bin` and save its output as `actual.jsonl`. Compare i
 python3 check.py --compare actual.jsonl
 ```
 
-## What the cases cover
+## Test coverage
 
 | Group | Records | Purpose |
 | --- | --- | --- |

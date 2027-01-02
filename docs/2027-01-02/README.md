@@ -23,19 +23,19 @@ On Linux with user namespaces, util-linux, bubblewrap, libseccomp and /usr/bin/p
 5. [Quickstart](handoff.md)
 6. [Four-state quickstart](finite-example.md)
 7. [Model and agreement](model.md)
-8. [Choosing observations](observations.md)
+8. [Observation selection](observations.md)
 9. [Local execution](local-execution.md)
 10. [Concurrent actions](coordination.md)
 11. [Finite decision checks](finite-checks.md)
-12. [How a handoff works](introduction.md)
-13. [File quickstart](quickstart.md)
+12. [File handoffs](introduction.md)
+13. [File update quickstart](quickstart.md)
 14. [File update scope](specification.md)
 15. [Proposals and observations](schema.md)
 16. [Encoding and binding](encoding.md)
 17. [Decision order](decisions.md)
-18. [Applying a change](apply.md)
+18. [Commit and retry rules](apply.md)
 19. [Receipts and retries](receipts.md)
-20. [Recover a handoff](recovery.md)
+20. [Handoff recovery](recovery.md)
 21. [Delayed replies](late-replies.md)
 22. [File reader](readers.md)
 23. [Evidence and approval](evidence.md)
@@ -44,17 +44,17 @@ On Linux with user namespaces, util-linux, bubblewrap, libseccomp and /usr/bin/p
 26. [MCP, A2A and HTTP](bindings.md)
 27. [Git and agent workflows](workflows.md)
 28. [Try a handoff](examples.md)
-29. [Worked example](worked-example.md)
-30. [File conformance](conformance.md)
+29. [File binding example](worked-example.md)
+30. [File update conformance](conformance.md)
 31. [File reader tests](checks.md)
-32. [Missing rules](testing.md)
-33. [Host checks](host-tests.md)
+32. [Rule coverage and revocation](testing.md)
+33. [Host conformance tests](host-tests.md)
 34. [References](references.md)
 35. [Tantu white paper](whitepaper.md)
 36. [Version history and proposals](evolution.md)
 
 ## Agreements and credits
 
-[Finite decisions](resources/finite.md) use `tantu/2026-12-30`. [File updates](wire/specification.md) use `tantu/2026-12-28`. The [file reader kit](wire/tantu-wire-2026-12-28.zip) includes its own offline tests. This edition is identified by `docs-2027-01-02-r1`.
+[Finite decisions](resources/finite.md) use `tantu/2026-12-30`. [File updates](wire/specification.md) use `tantu/2026-12-28`. The [file reader kit](wire/tantu-wire-2026-12-28.zip) includes its own offline tests. This edition is identified by `docs-2027-01-02-r2`.
 
 Ailin Sun · SILT LLC. [Apache-2.0](LICENSE) covers code, normative text, examples and machine-readable data. [CC BY 4.0](LICENSE-DOCS) covers original explanations, illustrations and the white paper. See [NOTICE](NOTICE). Internal links have been adapted for local reading. Third-party materials retain their own terms.

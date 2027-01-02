@@ -1,10 +1,10 @@
-# Recover a handoff
+# Handoff recovery
 
 A timeout tells the caller that a reply is missing. The update may already have committed. Preserve the original `work`, `request`, `change` and authenticated association before starting recovery.
 
 This guide describes one scheduling policy. The [ordered decision](decisions.md) stays exactly two fields. Keep retry counts, deadlines and approval state in the host.
 
-## Follow a lost reply
+## Trace a lost reply
 
 The editor is replacing `page` and creating `preview`. Access is temporarily unavailable. A previous attempt is still outstanding. Step through the observations and watch the number of durable updates.
 
@@ -34,13 +34,13 @@ Each row describes a **local** reason. On any wake-up, rebuild the observation a
 | `hold/decision` | Resolve the applicable decision with its owner. Respect any restriction immediately. |
 | `hold/evidence` | Rerun the required check over the exact proposal and review the result. Never copy an older success forward. |
 
-## Schedule observation safely
+## Schedule follow-up checks
 
 Wake a pending operation on a relevant change. Also schedule a bounded recheck in case the last notification was lost. For a temporary outage, one possible policy waits a random interval up to 1, 2, 4, 8 and 16 seconds on successive probes. Respect the service's rate limits. After five inconclusive probes, preserve the unresolved state and route it to an operator. A retry budget expiring cannot establish permission or absence of an effect.
 
 Coalesce duplicate probes for the same operation. Let independent work continue. Serialize publication against shared state. A changed target or policy needs substantive review. Waiting longer cannot make a mismatch correct.
 
-## Resume or replace
+## Resume or replace a request
 
 For `recheck/head`, keep the candidate isolated and compare the new base with every dependency. Inside an authorized review, show the affected aliases and the reason each needs attention. Keep file names and diffs out of outward errors.
 

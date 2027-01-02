@@ -14,7 +14,7 @@ There is no universal safe cache lifetime for file updates. Even a zero-second c
 
 A generation number helps only if the authoritative system enforces it. In one store, compare the grant generation, policy inventory, base and evidence inside the same transaction as the write. An unrelated service can revoke permission while that transaction is open. If the store cannot coordinate with that service, withhold automatic application.
 
-## Lose the last notification
+## Verify access after a missed notice
 
 Suppose a receiver has seen grant 41. The authority revokes it at 42 and no later message arrives. There is no sequence gap for the receiver to detect.
 
@@ -35,4 +35,4 @@ The host can resolve a signed approval reference through an authenticated channe
 
 ## Preserve the checked bytes
 
-Resolve aliases through a trusted inventory. Freeze the exact output set or use immutable object versions. Stream each file through SHA-256 in byte order and bind the resulting digests as specified in [Binding the proposed contents](encoding.md). Install from that protected snapshot. Reopening a mutable path after hashing it can install different bytes. A tree hash cannot replace the file digest for file updates.
+Resolve aliases through a trusted inventory. Freeze the exact output set or use immutable object versions. Stream each file through SHA-256 in byte order and bind the resulting digests as specified in [Content binding](encoding.md). Install from that protected snapshot. Reopening a mutable path after hashing it can install different bytes. A tree hash cannot replace the file digest for file updates.

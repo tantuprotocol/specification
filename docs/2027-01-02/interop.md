@@ -1,6 +1,6 @@
 # Interoperability
 
-## Relationship to other work
+## Related specifications
 
 The agent dialog requirements in [USECASES](references.md) address resumption, cross-hop correlation and action-specific approval. [HANDOFF](references.md) describes offers, status replies and handling of uncertain outcomes. A valid dialog or signed status can help identify the intended operation. The applying host still needs the current dependencies of the proposed bytes.
 
@@ -20,7 +20,7 @@ See [carrier examples](bindings.md) or prepare a [proposal from Git](workflows.m
 | [Agent Client Protocol](https://agentclientprotocol.com/protocol/session-setup) | Session loading when supported by the agent | Check grants again before continuing a pending edit. |
 | [IETF agentproto](https://datatracker.ietf.org/wg/agentproto/about/) | Dialog correlation and lifecycle | Preserve the mapping to individual outstanding operations. |
 
-## Trace one operation across protocols
+## Operation identity across protocols
 
 Assume one task produces two candidate edits. Keep the task identifier for routing. Assign each proposed change its own request identifier in the agreed work scope. A task completing successfully does not establish that either proposal committed.
 
@@ -37,7 +37,7 @@ To test this mapping, send a proposal, lose the reply and replay the same reques
 | [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence) | Which state belongs to this thread at a checkpoint? |
 | [Temporal replay](https://docs.temporal.io/workflow-execution) | How can a workflow recover progress from recorded events? |
 
-## When existing mechanisms suffice
+## Existing guarantees and their limits
 
 A host may already bind the exact candidate to an operation, preserve its receipts, and enforce the current rules inside a transaction. In that case, test those controls first. Use a proposal when two implementations need to identify the same change across that boundary.
 

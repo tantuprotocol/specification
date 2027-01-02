@@ -6,11 +6,11 @@ Test validation before connecting a live data source. Preserve the original byte
 
 Send a [local frame](schema.md) containing the proposal and baseline observation to the receiving endpoint in an isolated harness. Expect `reject/invalid` and zero state lookups. Send just its [proposal](wire/proposal.json) next. Validation should now reach the observation step.
 
-## One record
+## Test record isolation
 
 Feed one malformed record followed by a valid record. The second record must still produce its own result. Compare the [transport rules](encoding.md) with the boundary cases below.
 
-## Local observations
+## Vary the local observations
 
 Swap one local observation at a time and record the first matching row. Keep the original proposal fixed.
 

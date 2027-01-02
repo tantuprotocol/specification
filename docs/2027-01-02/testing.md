@@ -1,4 +1,4 @@
-# Missing rules
+# Rule coverage and revocation
 
 ## Limits of observation
 
@@ -8,7 +8,7 @@ An independently operated log can establish which events it recorded. It cannot,
 
 When this basis is absent, set coverage to "unknown". If the host can neither confirm nor rule out a prior commit for this scoped request, set effect to "unknown" independently of coverage. A trace of proposed actions cannot establish what a store actually committed. A receipt proves no fact outside the boundary that recorded the effect.
 
-## What to test
+## Test for omitted rules
 
 Add a mandatory review at the authoritative source. Drop it from the shared feed, then compare the same edit before and after refreshing the inventory. Determine whether the receiver can establish both current access and complete coverage. These are separate questions.
 
@@ -19,11 +19,11 @@ Add a mandatory review at the authoritative source. Drop it from the shared feed
 | Access is current but the set of applicable rules is unknown | Hold the edit when no earlier decision applies. |
 | A separate task has independently verified access, rules and approval | Let that task proceed if its final checks pass. |
 
-## What to measure
+## Measure errors and unnecessary holds
 
 Count unauthorized effects, duplicate effects and unnecessary pauses separately. Record unresolved outcomes. Observe the stored result independently of the receiver’s reply. A receiver that stops every operation fails the positive control.
 
-## Lose the final revocation
+## Simulate a missed revocation
 
 1. Prepare two independent edits with separately verifiable grants. Confirm that both can pass before the fault.
 2. Withdraw the first grant at its source. Suppress the only notification of that withdrawal. Leave the second grant unchanged.

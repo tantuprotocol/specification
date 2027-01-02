@@ -12,7 +12,7 @@ A different person may be allowed to edit the document without being allowed to 
 
 See [Retries and disclosure](apply.md) for retry and disclosure requirements.
 
-## Check two independent operations
+## Distinguish separate operations
 
 | Event | Title request | Date request |
 | --- | --- | --- |

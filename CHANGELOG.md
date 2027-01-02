@@ -1,5 +1,11 @@
 # Verification history
 
+## 2027-01-02 · Documentation headings, revision 2
+
+The [reading edition](docs/2027-01-02/README.md) now uses short section names for concepts and verbs for instructions. Earlier web links still reach the same sections. The protocol texts, wire examples, Quickstart program and test inputs are unchanged.
+
+The [previous offline edition](https://github.com/tantuprotocol/specification/releases/tag/docs-2027-01-02-r1) remains available.
+
 ## 2027-01-02 · Offline documentation, revision 1
 
 [Read the archived edition](docs/2027-01-02/README.md) or download the [documentation ZIP](docs/tantu-docs-2027-01-02.zip?raw=true). The archive includes the 36 chapters, Quickstart and original file reader kit. Compare its [checksum](docs/tantu-docs-2027-01-02.zip.sha256) with the release notes. The [manifest](docs/2027-01-02/manifest.json) records the two protocol identifiers and individual digests.

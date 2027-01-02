@@ -40,7 +40,7 @@ The shorthand ready/current means the following result.
 
 Keep the proposal fixed. Vary current access, the earlier attempt, candidate files, coverage, the target and an input. Use the first matching rule above. [Open the controls](decisions.md).
 
-## Two conditions at once
+## Overlapping conditions
 
 Reset between cases. Set the two controls in each row and leave the others unchanged.
 
@@ -50,7 +50,7 @@ Reset between cases. Set the two controls in each row and leave the others uncha
 | Applicable rules → Required check missing, then change Current page or Other input | 11 before 12 or 13 | `hold/missing` |
 | Earlier attempt → Same change committed, Candidate files → Unavailable | 6 before 8 | `replay/committed` locally. [Withhold the match and receipt](apply.md). |
 
-## Act on a result
+## Actions by verdict
 
 | Verdict | What the host does next |
 | --- | --- |

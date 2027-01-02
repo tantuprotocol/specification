@@ -14,7 +14,7 @@ A host MAY evaluate the selected observations at their authorized location. When
 
 Revalidate the binding before reading, transmitting, retaining and releasing. A change of identity or content inside a pinned read, a revoked grant, an impossible selection or an uncertain check MUST stop that read. A host MAY begin a new read under a new valid agreement. It MUST NOT silently switch evidence within a read.
 
-## Recompute, verify or reuse
+## Recomputation, verification and reuse
 
 Direct evaluation computes the target from the selected plan. It is available only when all required facts and checks are available. A host MAY use a deterministic local operation in place of a model invocation if it establishes the same target and no independent judgment is required.
 
@@ -24,7 +24,7 @@ Batch sharing permits the host to use a completed pure read again without repeat
 
 When independent evaluation is required, the host MUST obtain that evaluation separately or HOLD. Cost cannot make an ineligible route eligible. Before releasing a batch, the host MUST confirm that its evidence and authority still hold. An invalidated read cannot release a stale result.
 
-## What must persist
+## Retention requirements
 
 Equality for one read permits no inference about future equivalence. A keeper MAY merge histories only under the future equivalence of the declared model and within the authorized retention boundary. Mandatory audit history, approvals, receipts and recovery obligations remain in force.
 

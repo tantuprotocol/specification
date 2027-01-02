@@ -18,7 +18,7 @@ For the [worked example](worked-example.md), a trusted host maps three aliases t
 4. Obtain the required decisions and successful check records for the proposal. Compute [the complete binding](encoding.md) from the original bytes. Stage both outputs under immutable references.
 5. Have a separate receiver rebuild the observation. Keep commit and receipt release under [host control](apply.md).
 
-## Use Markdown as a hint
+## Identify candidate files in Markdown
 
 An application can use two line forms in `TASK.md`, `SESSION.md` or `AGENTS.md` to flag the files an editor expects to use.
 
