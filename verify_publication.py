@@ -27,6 +27,16 @@ DOCS = {'CHANGELOG.md', 'conformance/README.md', 'research/README.md', 'README.m
         'GOVERNANCE.md', 'LICENSE-SCOPE.md', 'PATENTS.md', 'TRADEMARKS.md',
         'SECURITY.md', 'CODE_OF_CONDUCT.md', '.github/PULL_REQUEST_TEMPLATE.md'}
 TERMS = {'LICENSE', 'NOTICE', 'LICENSE-DOCS'}
+GUIDE = {"date":"2027-01-02","tag":"docs-2027-01-02-r1","pages":["index","architecture","concepts","protocols","handoff","finite-example","model","observations","local-execution","coordination","finite-checks","introduction","quickstart","specification","schema","encoding","decisions","apply","receipts","recovery","late-replies","readers","evidence","security","interop","bindings","workflows","examples","worked-example","conformance","checks","testing","host-tests","references","whitepaper","evolution"],"agreements":["tantu/2026-12-30","tantu/2026-12-28"],"items":["LICENSE","LICENSE-DOCS","NOTICE","README.md","apply.md","architecture.md","bindings.md","checks.md","concepts.md","conformance.md","coordination.md","decisions.md","encoding.md","evidence.md","evolution.md","examples.md","finite-checks.md","finite-example.md","handoff.md","handoff.py","host-tests.md","index.md","interop.md","introduction.md","isolate.py","late-replies.md","local-execution.md","manifest.json","model.md","observations.md","protocols.md","quickstart.md","readers.md","receipts.md","recovery.md","references.md","resources/finite.md","resources/local-only.json","resources/outcomes.json","resources/pairs.json","schema.md","security.md","specification.md","testing.md","verify.py","whitepaper.md","wire/README.md","wire/SHA256SUMS.txt","wire/boundaries.json","wire/carriers.py","wire/check.py","wire/decisions.json","wire/frame.schema.json","wire/output-bytes.hex.json","wire/proposal.json","wire/proposal.schema.json","wire/receipt.example.json","wire/receipt.schema.json","wire/specification.md","wire/tantu-wire-2026-12-28.zip","wire/tantu-wire-2026-12-28.zip.sha256","worked-example.md","workflows.md"]}
+PREFIX = 'docs/' + GUIDE['date'] + '/'
+DOCZIP = 'docs/tantu-docs-' + GUIDE['date'] + '.zip'
+GUIDE_FILES = {PREFIX + n for n in GUIDE['items']} | {DOCZIP, DOCZIP + '.sha256'}
+ARCHIVES = {KIT} | {n for n in GUIDE_FILES if n.endswith('.zip')}
+NOTICES = {PREFIX + n for n in TERMS}
+PROSE = {n for n in GUIDE_FILES if n.endswith('.md') and '/resources/' not in n and not n.endswith('/wire/specification.md')}
+CODE |= GUIDE_FILES - PROSE - ARCHIVES - NOTICES
+DOCS |= PROSE
+TERMS |= NOTICES
 
 def require(ok, message):
     if not ok:
@@ -42,7 +52,7 @@ def unique(pairs):
     return dict(pairs)
 
 p = json.loads(data('publication.json'), object_pairs_hook=unique)
-require(set(p['files']) == CODE | DOCS | TERMS | {KIT}, 'Wrong publication inventory')
+require(set(p['files']) == CODE | DOCS | TERMS | ARCHIVES, 'Wrong publication inventory')
 require(p['verification'] == {'profile': 'tantu/2026-12-30', 'corpus': 'conformance/corpus.json',
                               'workflow': '.github/workflows/verify.yml', 'observations': 'research/observations.jsonl',
                               'origin': 'synthetic', 'records': 33}, 'Wrong verification scope')
@@ -81,4 +91,26 @@ with ZipFile(BytesIO(data(KIT))) as z:
     require(z.read(root+'reader.py') == data('wire/reader.py'), 'ZIP reader')
     require(z.read(root+'wire/specification.md') == data('specification.md'), 'ZIP specification')
     require(z.read(root+'upstream/examples.md') == data('examples.md'), 'ZIP examples')
+require(p['guide'] == dict(date=GUIDE['date'], tag=GUIDE['tag'], manifest=PREFIX + 'manifest.json',
+                           archive=DOCZIP, agreements=GUIDE['agreements']), 'Wrong documentation scope')
+require(GUIDE['agreements'] == ['tantu/' + p['date'], 'tantu/2026-12-28'], 'Wrong agreement identifiers')
+for name in ('LICENSE', 'LICENSE-DOCS', 'NOTICE', KIT, KIT + '.sha256',
+             'wire/proposal.json', 'wire/output-bytes.hex.json', 'wire/proposal.schema.json'):
+    require(data(PREFIX + name) == data(name), 'Guide differs from ' + name)
+require(data(PREFIX + 'resources/finite.md') == data('finite.md'), 'Different finite text')
+require(data(PREFIX + 'wire/specification.md') == data('specification.md'), 'Different file text')
+guide = json.loads(data(PREFIX + 'manifest.json'), object_pairs_hook=unique)
+require(set(guide['files']) == set(GUIDE['items']) - {'manifest.json'}, 'Wrong guide inventory')
+require(all(guide[k] == GUIDE[k] for k in ('date', 'tag', 'pages', 'agreements')), 'Wrong guide edition')
+for name, digest in guide['files'].items():
+    require(digest == p['files'][PREFIX + name], 'Wrong guide digest ' + name)
+require(data(DOCZIP + '.sha256') == (p['files'][DOCZIP] + '  ' + Path(DOCZIP).name + chr(10)).encode(), 'Wrong guide checksum')
+with ZipFile(BytesIO(data(DOCZIP))) as z:
+    items = sorted(GUIDE['items'])
+    require(z.namelist() == [Path(DOCZIP).stem + '/' + n for n in items] and not z.comment, 'Wrong guide ZIP inventory')
+    for i, n in zip(z.infolist(), items):
+        b = data(PREFIX + n)
+        require(i.external_attr >> 16 == 0o100644 and not i.extra and not i.comment and i.file_size == len(b)
+                and z.read(i) == b, 'Wrong guide ZIP member ' + n)
 print('Verified Tantu', p['date'], 'and', len(p['files']), 'published files')
+print('Documentation', GUIDE['tag'], len(GUIDE['pages']), 'chapters', p['files'][DOCZIP])

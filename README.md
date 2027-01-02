@@ -19,6 +19,12 @@ Given this view, return the outcome shared by every remaining possibility. If th
 
 The example discovers the smallest conflicting groups without a list of pairwise conflicts. For three live copies the whole group conflicts. If only two might be live, a pair can already conflict. The search assumes a complete finite model and distinct, once-only actions.
 
+## Offline documentation
+
+[Read the complete edition](docs/2027-01-02/README.md) · [Download the ZIP](docs/tantu-docs-2027-01-02.zip?raw=true) · [SHA-256](docs/tantu-docs-2027-01-02.zip.sha256) · [Manifest](docs/2027-01-02/manifest.json)
+
+Check the ZIP digest against the release notes. Extract the directory and run `python3 -ISB verify.py` inside it with Python 3.10+ and SQLite. The guide includes all 36 chapters, the runnable handoff and the original file reader kit. The Linux isolation check is documented in the archive.
+
 ## Verify this publication
 
 Use Python 3.10+ and Node.js 22+ in a clean checkout. Run the same checks as CI with the standard libraries.

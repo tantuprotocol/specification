@@ -1,5 +1,11 @@
 # Verification history
 
+## 2027-01-02 · Offline documentation, revision 1
+
+[Read the archived edition](docs/2027-01-02/README.md) or download the [documentation ZIP](docs/tantu-docs-2027-01-02.zip?raw=true). The archive includes the 36 chapters, Quickstart and original file reader kit. Compare its [checksum](docs/tantu-docs-2027-01-02.zip.sha256) with the release notes. The [manifest](docs/2027-01-02/manifest.json) records the two protocol identifiers and individual digests.
+
+The original [documentation tag](https://github.com/tantuprotocol/specification/releases/tag/docs-2027-01-02) remains available. Neither protocol changed.
+
 ## 2027-01-02 · Documentation
 
 The [new guide](https://tantuprotocol.org/docs/2027-01-02/) follows one publishing request across a lost reply, a changed brief and a withdrawn grant. The [offline quickstart](https://tantuprotocol.org/docs/2027-01-02/handoff/) runs two local agent processes against SQLite. The [edition index](https://tantuprotocol.org/versions.json) lists the example digest under `documentation.editions`.

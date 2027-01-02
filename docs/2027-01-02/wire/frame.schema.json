@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tantu 2026-12-28 frame",
+  "$comment": "Structure only. Enforce framing, exact numbers, duplicate detection, disjoint targets and host policy separately.",
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}(?![\\s\\S])"
+    },
+    "maybe": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "version",
+        "manifest"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "version": {
+          "$ref": "#/$defs/alias"
+        },
+        "manifest": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec",
+        "work",
+        "request",
+        "change",
+        "base",
+        "reads",
+        "writes",
+        "decisions",
+        "checks"
+      ],
+      "properties": {
+        "spec": {
+          "const": "tantu/2026-12-28"
+        },
+        "work": {
+          "$ref": "#/$defs/alias"
+        },
+        "request": {
+          "$ref": "#/$defs/alias"
+        },
+        "change": {
+          "$ref": "#/$defs/hash"
+        },
+        "base": {
+          "$ref": "#/$defs/pin"
+        },
+        "reads": {
+          "type": "object",
+          "minProperties": 0,
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hash"
+          }
+        },
+        "writes": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/maybe"
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hash"
+          }
+        },
+        "checks": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "now": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "head",
+        "work",
+        "candidate",
+        "assets",
+        "decisions",
+        "checks",
+        "access",
+        "coverage",
+        "effect",
+        "record"
+      ],
+      "properties": {
+        "head": {
+          "$ref": "#/$defs/pin"
+        },
+        "work": {
+          "$ref": "#/$defs/alias"
+        },
+        "candidate": {
+          "$ref": "#/$defs/maybe"
+        },
+        "assets": {
+          "type": "object",
+          "minProperties": 0,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/maybe"
+          }
+        },
+        "decisions": {
+          "type": "object",
+          "minProperties": 0,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hash"
+          }
+        },
+        "checks": {
+          "type": "object",
+          "minProperties": 0,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/alias"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hash"
+          }
+        },
+        "access": {
+          "enum": [
+            "granted",
+            "denied",
+            "unknown"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        },
+        "effect": {
+          "enum": [
+            "none",
+            "committed",
+            "unknown"
+          ]
+        },
+        "record": {
+          "$ref": "#/$defs/maybe"
+        }
+      },
+      "if": {
+        "properties": {
+          "effect": {
+            "const": "committed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "record": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "record": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposal",
+        "now"
+      ],
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/proposal"
+        },
+        "now": {
+          "$ref": "#/$defs/now"
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/frame"
+}

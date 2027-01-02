@@ -1,0 +1,601 @@
+[
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 8,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "denied",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "8888888888888888888888888888888888888888888888888888888888888888",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "committed",
+      "record": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "6666666666666666666666666666666666666666666666666666666666666666",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "unknown",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "granted",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "9999999999999999999999999999999999999999999999999999999999999999",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  },
+  {
+    "proposal": {
+      "spec": "tantu/2026-12-28",
+      "work": "example",
+      "request": "edit-1",
+      "base": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "change": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "reads": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "writes": {
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    },
+    "now": {
+      "work": "example",
+      "head": {
+        "revision": 7,
+        "version": "snapshot-7",
+        "manifest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "access": "unknown",
+      "effect": "none",
+      "record": null,
+      "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "coverage": "complete",
+      "assets": {
+        "source": "1111111111111111111111111111111111111111111111111111111111111111",
+        "doc": "2222222222222222222222222222222222222222222222222222222222222222",
+        "preview": null
+      },
+      "decisions": {
+        "policy": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "checks": {
+        "review": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    }
+  }
+]

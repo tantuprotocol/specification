@@ -2,7 +2,7 @@ name: Verify publication
 on:
   push:
     branches: [main]
-    tags: ['verification-*']
+    tags: ['verification-*', 'docs-*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -22,3 +22,4 @@ jobs:
           python3 --version
           node --version
           python3 -ISB verify.py
+          sha256sum docs/tantu-docs-*.zip

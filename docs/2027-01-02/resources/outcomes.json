@@ -1,0 +1,50 @@
+[
+  {
+    "verdict": "hold",
+    "reason": "decision"
+  },
+  {
+    "verdict": "ready",
+    "reason": "current"
+  },
+  {
+    "verdict": "recheck",
+    "reason": "head"
+  },
+  {
+    "verdict": "reject",
+    "reason": "revoked"
+  },
+  {
+    "verdict": "hold",
+    "reason": "missing"
+  },
+  {
+    "verdict": "hold",
+    "reason": "input"
+  },
+  {
+    "verdict": "hold",
+    "reason": "evidence"
+  },
+  {
+    "verdict": "replay",
+    "reason": "committed"
+  },
+  {
+    "verdict": "reject",
+    "reason": "changed"
+  },
+  {
+    "verdict": "hold",
+    "reason": "coverage"
+  },
+  {
+    "verdict": "hold",
+    "reason": "target"
+  },
+  {
+    "verdict": "hold",
+    "reason": "access"
+  }
+]

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Run the same portable checks locally and on CI. Requires Python 3.10+ and Node 22+."""
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,7 @@ def check(path, cwd=ROOT):
 
 if __name__ == '__main__':
     check('verify_publication.py')
+    check('verify.py', ROOT / 'docs' / json.loads((ROOT / 'publication.json').read_bytes())['guide']['date'])
     check('execution_checks.py')
     check('conformance/check.py')
     check('conformance/mutations.py')
@@ -30,4 +32,4 @@ if __name__ == '__main__':
         path = Path(tmp) / kit.stem
         check('verify.py', path)
         check('test_integrity.py', path)
-    print('Verified the finite suite, research replays and file-update kit.')
+    print('Verified the documentation archive, finite suite, research replays and file-update kit.')

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "limit-cr",
+    "pad": 131072,
+    "suffix": "0d",
+    "row": 17
+  },
+  {
+    "id": "limit-double-cr",
+    "pad": 131072,
+    "suffix": "0d0d",
+    "row": 1
+  },
+  {
+    "id": "after-long",
+    "row": 17
+  },
+  {
+    "id": "empty",
+    "raw": "",
+    "row": 1
+  },
+  {
+    "id": "embedded-cr",
+    "replace": [
+      "\"work\":",
+      "\"work\":\r"
+    ],
+    "row": 17
+  },
+  {
+    "id": "decoded-duplicate",
+    "replace": [
+      "\"work\":",
+      "\"w\\u006frk\":\"docs\",\"work\":"
+    ],
+    "row": 1
+  },
+  {
+    "id": "rounded-fraction",
+    "replace": [
+      "\"revision\":1",
+      "\"revision\":1.00000000000000001"
+    ],
+    "row": 1
+  },
+  {
+    "id": "exact-exponent",
+    "replace": [
+      "\"revision\":1",
+      "\"revision\":0.1e1"
+    ],
+    "row": 17
+  },
+  {
+    "id": "bom",
+    "prefix": "efbbbf",
+    "row": 1
+  },
+  {
+    "id": "invalid-utf8",
+    "prefix": "ff",
+    "row": 1
+  },
+  {
+    "id": "limit-cr-eof",
+    "pad": 131072,
+    "suffix": "0d",
+    "row": 17
+  }
+]

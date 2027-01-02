@@ -1,0 +1,19 @@
+{
+  "work": "docs",
+  "request": "edit-1",
+  "change": "f18f71198aa870d1dfcd3e4b1b4525818577e3b830e9f80cca3ff89ef55e2f4b",
+  "prior": {
+    "manifest": "26111c30fef6150b3bcef311109e54f6c3815315f0ef732e6847f985a38b3369",
+    "revision": 1,
+    "version": "build-1"
+  },
+  "successor": {
+    "revision": 2,
+    "version": "build-2",
+    "manifest": "c55e21c4ae0b56062ec8d272749aca1caced8da692d12e273a51e12196c1c593"
+  },
+  "outputs": {
+    "page": "d77d967596b5ca3588ce4945f9bc99872303102e4bd8eebe96bd3341dd166f35",
+    "preview": "928532328bbefa708f9b92e3439ce10a24da3ac6f7ea851fc193c913c2adb94d"
+  }
+}

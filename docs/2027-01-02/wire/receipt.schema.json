@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Example local receipt for Tantu 2026-12-28",
+  "$comment": "Illustrative storage shape. Verify the operation, permissions, transition and output bytes separately.",
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}(?![\\s\\S])"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "version",
+        "manifest"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "version": {
+          "$ref": "#/$defs/alias"
+        },
+        "manifest": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "work",
+    "request",
+    "change",
+    "prior",
+    "successor",
+    "outputs"
+  ],
+  "properties": {
+    "work": {
+      "$ref": "#/$defs/alias"
+    },
+    "request": {
+      "$ref": "#/$defs/alias"
+    },
+    "change": {
+      "$ref": "#/$defs/hash"
+    },
+    "prior": {
+      "$ref": "#/$defs/pin"
+    },
+    "successor": {
+      "$ref": "#/$defs/pin"
+    },
+    "outputs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "$ref": "#/$defs/alias"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hash"
+      }
+    }
+  }
+}
