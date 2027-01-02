@@ -1,5 +1,11 @@
 # Verification history
 
+## 2027-01-02 · Documentation
+
+The [new guide](https://tantuprotocol.org/docs/2027-01-02/) follows one publishing request across a lost reply, a changed brief and a withdrawn grant. The [offline quickstart](https://tantuprotocol.org/docs/2027-01-02/handoff/) runs two local agent processes against SQLite. The [edition index](https://tantuprotocol.org/versions.json) lists the example digest under `documentation.editions`.
+
+The documentation date is independent of the protocol identifier. The [earlier documentation](https://tantuprotocol.org/docs/2026-12-30/) and [verification release](https://github.com/tantuprotocol/specification/releases/tag/verification-20270102-8faf4ef) remain available.
+
 ## 2027-01-02 · Finite decisions and evidence
 
 The protocol identifiers remain `tantu/2026-12-30` and `tantu/2026-12-28`. This publication changes verification and documentation only.
