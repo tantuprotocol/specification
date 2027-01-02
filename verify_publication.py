@@ -7,9 +7,23 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 KIT = 'wire/tantu-wire-2026-12-28.zip'
-CODE = {'wire/proposal.json', 'wire/proposal.schema.json', 'wire/output-bytes.hex.json', 'wire/reader.py', 'wire/tantu-wire-2026-12-28.zip.sha256',
+CODE = {'.github/workflows/verify.yml',
+        'conformance/cases.py',
+        'conformance/check.py',
+        'conformance/corpus.json',
+        'conformance/mutations.py',
+        'conformance/oracle.py',
+        'conformance/planner.mjs',
+        'research/a-fresh-agent-takes-over.py',
+        'research/observations.jsonl',
+        'research/replay.py',
+        'research/what-a-handoff-leaves-out.py',
+        'research/when-a-write-is-still-valid.py',
+        'research/which-checks-need-to-run-again.py',
+        'verify.py'} | {
+        'wire/proposal.json', 'wire/proposal.schema.json', 'wire/output-bytes.hex.json', 'wire/reader.py', 'wire/tantu-wire-2026-12-28.zip.sha256',
         'finite.md', 'specification.md', 'examples.md', 'execution_checks.py', 'verify_publication.py'}
-DOCS = {'README.md', 'whitepaper.md', 'whitepaper.pdf', 'CONTRIBUTING.md',
+DOCS = {'CHANGELOG.md', 'conformance/README.md', 'research/README.md', 'README.md', 'whitepaper.md', 'whitepaper.pdf', 'CONTRIBUTING.md',
         'GOVERNANCE.md', 'LICENSE-SCOPE.md', 'PATENTS.md', 'TRADEMARKS.md',
         'SECURITY.md', 'CODE_OF_CONDUCT.md', '.github/PULL_REQUEST_TEMPLATE.md'}
 TERMS = {'LICENSE', 'NOTICE', 'LICENSE-DOCS'}
@@ -29,6 +43,9 @@ def unique(pairs):
 
 p = json.loads(data('publication.json'), object_pairs_hook=unique)
 require(set(p['files']) == CODE | DOCS | TERMS | {KIT}, 'Wrong publication inventory')
+require(p['verification'] == {'profile': 'tantu/2026-12-30', 'corpus': 'conformance/corpus.json',
+                              'workflow': '.github/workflows/verify.yml', 'observations': 'research/observations.jsonl',
+                              'origin': 'synthetic', 'records': 33}, 'Wrong verification scope')
 require(p['licensor'] == 'SILT LLC', 'Wrong licensor')
 require(p['licenses'] == {'Apache-2.0': sorted(CODE | {'publication.json'}),
                           'CC-BY-4.0': sorted(DOCS)}, 'Wrong license map')
@@ -53,6 +70,7 @@ with ZipFile(BytesIO(data(KIT))) as z:
     names = z.namelist()
     require(len(set(names)) == len(names) and all(n.startswith(root) and '..' not in n for n in names), 'ZIP names')
     require(sum(n.file_size for n in z.infolist()) < 1000000 and z.testzip() is None, 'ZIP data')
+    require(not z.comment and all(not a.extra and not a.comment for a in z.infolist()), 'Unexpected ZIP metadata')
     inner = json.loads(z.read(root+'publication.json'), object_pairs_hook=unique)
     require(inner['profile'] == 'tantu/2026-12-28', 'Wrong wire profile')
     require(set(names) == {root+n for n in set(inner['files']) | {'publication.json','verify.py','SHA256SUMS'}}, 'ZIP inventory')

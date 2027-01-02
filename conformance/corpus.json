@@ -1,0 +1,12 @@
+{
+  "answers_sha256": "dff5235fbdee5870bb7447e50cffba2e9e5ffd92e29b343c70d3ef284482185c",
+  "by_operation": {
+    "batch": 18,
+    "decode": 55,
+    "group": 4116,
+    "plan": 2297
+  },
+  "hold": 3557,
+  "input_sha256": "46c743a660ee7af349e52aea872a40e90e338da46c5b284c2b4777a35b77f59d",
+  "records": 6486
+}

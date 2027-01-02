@@ -17,6 +17,16 @@ Given this view, return the outcome shared by every remaining possibility. If th
 
 The example discovers the smallest conflicting groups without a list of pairwise conflicts. For three live copies the whole group conflicts. If only two might be live, a pair can already conflict. The search assumes a complete finite model and distinct, once-only actions.
 
+## Verify this publication
+
+Use Python 3.10+ and Node.js 22+ in a clean checkout. Run the same checks as CI with the standard libraries.
+
+    python3 -ISB verify.py
+
+[Finite suite](conformance/README.md) · [Research evidence](research/README.md) · [Changes and pins](CHANGELOG.md) · [CI runs](https://github.com/tantuprotocol/specification/actions/workflows/verify.yml)
+
+The finite suite compares 6,486 local cases across two implementations. The file reader separately checks 18,460 records. The 16 executable examples illustrate host choices. Each count has a different scope.
+
 ## Protocol versions
 
 | Version | Specification | Identifier |

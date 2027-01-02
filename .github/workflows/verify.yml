@@ -1,0 +1,24 @@
+name: Verify publication
+on:
+  push:
+    branches: [main]
+    tags: ['verification-*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the checked-out publication
+        run: |
+          git rev-parse HEAD
+          sha256sum publication.json
+          python3 --version
+          node --version
+          python3 -ISB verify.py
