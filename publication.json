@@ -9,7 +9,12 @@
       "finite.md",
       "publication.json",
       "specification.md",
-      "verify_publication.py"
+      "verify_publication.py",
+      "wire/output-bytes.hex.json",
+      "wire/proposal.json",
+      "wire/proposal.schema.json",
+      "wire/reader.py",
+      "wire/tantu-wire-2026-12-28.zip.sha256"
     ],
     "CC-BY-4.0": [
       ".github/PULL_REQUEST_TEMPLATE.md",
@@ -26,6 +31,11 @@
     ]
   },
   "scope": "https://github.com/tantuprotocol/specification/blob/main/LICENSE-SCOPE.md",
+  "distribution": {
+    "archive": "wire/tantu-wire-2026-12-28.zip",
+    "profile": "tantu/2026-12-28",
+    "licenses": "upstream/LICENSE-SCOPE.md"
+  },
   "files": {
     ".github/PULL_REQUEST_TEMPLATE.md": "450f8c01930083389d3dc80c5e5cff8929cc365d08e9852961db396da4370625",
     "CODE_OF_CONDUCT.md": "24e9678e57f509ac1949346c0af63189d82ba94815b4f82bae18719bc9450ecf",
@@ -38,13 +48,19 @@
     "PATENTS.md": "99380c3786dac2f6ed0e0834c24c27db58c91d9fc1a9be9cd32f28f89c0718e9",
     "SECURITY.md": "955bf4532c42b03779b447923c91623d3a9c349cdf430be3c33919040756f723",
     "TRADEMARKS.md": "1edd146cbacc75359c074dc6d5fb108d498cf14387488c6d316ba8415433ef40",
-    "verify_publication.py": "52d2181ea15bf16d70474a9061f89639a26ddade55ceb023f429b3713477db96",
-    "README.md": "6b4eabd3de45d5bd5f4473c3cacb407837be1202f18a150df7244d408f5eaf8f",
+    "verify_publication.py": "89b8857ca8ab360ba027a29cd51aeb8c872e87a5e97a222df360f7d9d84b0859",
+    "README.md": "f54a560138f25962e51ae300bf3b47affd9a8739141108a81489b83798138c52",
     "execution_checks.py": "384ef6f457b15b84381d2ec39ff4002b4ecf644e4774503d373cd855571d4109",
     "specification.md": "dbb4f58b380c12efabff5a7ffb4cfcdcc4f4f55653e2948eb9da971f408b722c",
     "examples.md": "79ec319d92e667b5180254741c482b2fff6df81de2c679da7b4a76de7ecea1f8",
     "finite.md": "4e1d3b1cc8518822d1991e7f5ab3ac1c588a1a8b559a0a85d09bb11b47f19cbc",
     "whitepaper.md": "17b29c19950e746a25d5f396fc6dc77b2c333126b6477958e95e5ba5ff840b09",
-    "whitepaper.pdf": "afeebaf37a1aa5780599499fcfced270fd9035f98a110d1b17dfe80252b9786d"
+    "whitepaper.pdf": "afeebaf37a1aa5780599499fcfced270fd9035f98a110d1b17dfe80252b9786d",
+    "wire/proposal.json": "9d3f14b59f1fa23e911b17262804cff9a2a41260060b8be31ffacb341a38540b",
+    "wire/proposal.schema.json": "ae61a644e59276a2bd0e52cde92476ea9d19b88125420a0a9c23880baf7d2bc4",
+    "wire/output-bytes.hex.json": "12a5d93d12cb4884b914d7bf670eaf4ea0f69ccb4ccaef451ca386619bbe7b48",
+    "wire/reader.py": "59f6193936d56eeb23442e576132ed196f51bc0f70b5c24fa9b68d844a30e73b",
+    "wire/tantu-wire-2026-12-28.zip.sha256": "76eba086fae68841c4d160a730d0a16b6d058399e535028c2b4f39bc5bbffd5f",
+    "wire/tantu-wire-2026-12-28.zip": "69fe1aa6ac4eec7d93c94dbb8834fa2b05462860324bf9b8e0ccf8ea9edd27e7"
   }
 }

@@ -52,12 +52,16 @@ An agent prepares a revised page and a new preview. A second agent receives the 
 | The same change already committed | `replay/committed` | Check the candidate and disclosure rights before returning a receipt. Never write again. |
 | All checks pass and the reviewed version is current | `ready/current` | Verify separate approval and protect the checks through commit. |
 
-A proposal identifies an exact change and grants no permission. When conditions overlap, apply the [ordered decision table](https://tantuprotocol.org/specification/#section-7) from the first row.
+A proposal identifies an exact change and grants no permission. When conditions overlap, apply the [ordered decision table](specification.md#7-ordered-evaluation) from the first row.
 
 ## Implement a file update reader
 
-1. Validate the original bytes of the [sample proposal](https://tantuprotocol.org/wire/proposal.json). The [proposal schema](https://tantuprotocol.org/wire/proposal.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
-2. Decode the [proposed bytes](https://tantuprotocol.org/wire/output-bytes.hex.json) and reproduce the 611-byte binding in section 10.3.
+[Download the offline kit](wire/tantu-wire-2026-12-28.zip?raw=true) · [SHA-256](wire/tantu-wire-2026-12-28.zip.sha256) · [Reader source](wire/reader.py)
+
+Verify the ZIP digest, extract it and run `python3 -ISB verify.py` with Python 3.9 or later. The fixture generator prepares 18,460 records. A separate reader then checks the verdict and reason for each record. These local checks do not exercise live host effects.
+
+1. Validate the original bytes of the [sample proposal](wire/proposal.json). The [proposal schema](wire/proposal.schema.json) covers structure. Check duplicate names and exact numbers before a lossy conversion.
+2. Decode the [proposed bytes](wire/output-bytes.hex.json) and reproduce the 611-byte binding in section 10.3.
 3. Run all [17 synthetic cases](examples.md). Only the proposal crosses the handoff. Obtain current evidence locally.
 4. Describe the version, role, transport and failure cases you tested. A reader result alone says nothing about atomic writes or crash recovery.
 
