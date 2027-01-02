@@ -51,16 +51,16 @@
     "verify_publication.py": "89b8857ca8ab360ba027a29cd51aeb8c872e87a5e97a222df360f7d9d84b0859",
     "README.md": "f54a560138f25962e51ae300bf3b47affd9a8739141108a81489b83798138c52",
     "execution_checks.py": "384ef6f457b15b84381d2ec39ff4002b4ecf644e4774503d373cd855571d4109",
-    "specification.md": "dbb4f58b380c12efabff5a7ffb4cfcdcc4f4f55653e2948eb9da971f408b722c",
+    "specification.md": "3142abe8533c9dacf00949ecbf91b36950630e59f91783bb1413036182461960",
     "examples.md": "79ec319d92e667b5180254741c482b2fff6df81de2c679da7b4a76de7ecea1f8",
     "finite.md": "4e1d3b1cc8518822d1991e7f5ab3ac1c588a1a8b559a0a85d09bb11b47f19cbc",
-    "whitepaper.md": "17b29c19950e746a25d5f396fc6dc77b2c333126b6477958e95e5ba5ff840b09",
-    "whitepaper.pdf": "afeebaf37a1aa5780599499fcfced270fd9035f98a110d1b17dfe80252b9786d",
+    "whitepaper.md": "ca644d760ff3daabb9fab6508983ab1293daf727bfe19ea3a0908806d43dee8b",
+    "whitepaper.pdf": "abf6b8c33e39e6a71284b390cef3a56342b0d5e50f99cbbf54330b8bc3d5a537",
     "wire/proposal.json": "9d3f14b59f1fa23e911b17262804cff9a2a41260060b8be31ffacb341a38540b",
     "wire/proposal.schema.json": "ae61a644e59276a2bd0e52cde92476ea9d19b88125420a0a9c23880baf7d2bc4",
     "wire/output-bytes.hex.json": "12a5d93d12cb4884b914d7bf670eaf4ea0f69ccb4ccaef451ca386619bbe7b48",
     "wire/reader.py": "59f6193936d56eeb23442e576132ed196f51bc0f70b5c24fa9b68d844a30e73b",
-    "wire/tantu-wire-2026-12-28.zip.sha256": "76eba086fae68841c4d160a730d0a16b6d058399e535028c2b4f39bc5bbffd5f",
-    "wire/tantu-wire-2026-12-28.zip": "69fe1aa6ac4eec7d93c94dbb8834fa2b05462860324bf9b8e0ccf8ea9edd27e7"
+    "wire/tantu-wire-2026-12-28.zip.sha256": "4ab1ce512e411f71e8ab04fce7aaf4d3b67cf2eafc57ae2151d8dc547dc67e2a",
+    "wire/tantu-wire-2026-12-28.zip": "e5c46db3711bbce784e8c1491c711105eff6d68bf1f153c1a1eeedb49316f056"
   }
 }

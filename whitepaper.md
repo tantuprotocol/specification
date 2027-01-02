@@ -1,6 +1,6 @@
 # Tantu white paper
 
-Ailin Sun｜Bindu
+Ailin Sun
 
 Published by SILT LLC under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Code and examples](https://github.com/tantuprotocol/specification/blob/main/LICENSE-SCOPE.md) use Apache-2.0.
 

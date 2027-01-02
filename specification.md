@@ -441,4 +441,4 @@ Reddy, T., Sarker, Z., and K. Yao, "Agentic AI Use Cases and Requirements", 9 De
 
 ## Author
 
-Ailin Sun Bindu
+Ailin Sun
